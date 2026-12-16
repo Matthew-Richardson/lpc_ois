@@ -64,7 +64,7 @@ const view=r=>role!=='pio'&&(role==='command'||(r.commandOnly?role==='comms'&&r.
 const approved=r=>!r.message&&!r.commandOnly&&r.confirmed&&r.public&&!!r.publicText?.trim();
 const feature=fid=>db.features.find(f=>f.id===fid);
 const source=()=>page==='field'?'RB_FIELD':role==='command'?'COMMAND':'RB_ADMIN';
-function commit(next){if(!reviewPublicChanges(db,next))return false;try{const oldF=new Map(db.features.map(f=>[f.id,f])),oldA=new Map(db.activities.map(a=>[a.id,a]));for(const f of next.features){const prior=oldF.get(f.id);if(!prior){f.createdById=person.id;f.createdBy=person.name;f.createdByRole=roles[role]}if(!prior||JSON.stringify(prior)!==JSON.stringify(f)){f.updatedById=person.id;f.updatedBy=person.name;f.updatedByRole=roles[role]}}for(const a of next.activities){const prior=oldA.get(a.id);if(prior&&JSON.stringify(prior)!==JSON.stringify(a)){a.updatedById=person.id;a.updatedBy=person.name;a.updatedByRole=roles[role];a.updatedAt=now()}}localStorage.setItem(KEY,JSON.stringify(next));db=next;return true}catch{alert('Local storage is unavailable or full. No changes saved.');return false}}
+function commit(next){invalidateInheritedApprovals(db,next);if(!reviewPublicChanges(db,next))return false;try{const oldF=new Map(db.features.map(f=>[f.id,f])),oldA=new Map(db.activities.map(a=>[a.id,a]));for(const f of next.features){const prior=oldF.get(f.id);if(!prior){f.createdById=person.id;f.createdBy=person.name;f.createdByRole=roles[role]}if(!prior||JSON.stringify(prior)!==JSON.stringify(f)){f.updatedById=person.id;f.updatedBy=person.name;f.updatedByRole=roles[role]}}for(const a of next.activities){const prior=oldA.get(a.id);if(prior&&JSON.stringify(prior)!==JSON.stringify(a)){a.updatedById=person.id;a.updatedBy=person.name;a.updatedByRole=roles[role];a.updatedAt=now()}}localStorage.setItem(KEY,JSON.stringify(next));db=next;return true}catch{alert('Local storage is unavailable or full. No changes saved.');return false}}
 function go(p,link=''){if(!access[role].includes(p))return;page=p;draftLink=link;render()}
 function heading(t,d){return '<h1>'+E(t)+'</h1><div class="muted">'+E(d)+'</div>'}
 function render(){clearMaps();if(!access[role].includes(page))page='home';renderNavigation();if(page==='home')home();else if(['command','field','admin'].includes(page))entry();else if(page==='messages')messagePage();else if(page==='pio')publicPage();else if(configs[page])departmentPage();else if(['features','map'].includes(page))featurePage();else activityPage()}
@@ -222,6 +222,20 @@ function operationsMap(){
  // Deliberately construct a new public object rather than copying an internal record.
  function publicProjection(model){
   return [...model.features,...model.activities].filter(approved).map(r=>({text:r.publicText.trim()}));
+ }
+ // A nonpublisher may update internal facts without inheriting a stale release.
+ function invalidateInheritedApprovals(previous,next){
+  for(const [kind,rows] of [['features',next.features],['activities',next.activities]]){
+   const prior=new Map(previous[kind].map(r=>[r.id,r]));
+   for(const r of [...rows]){
+    const old=prior.get(r.id);
+    if(!old||!approved(old)||!r.public||publishAllowed(r))continue;
+    if(['status','active','title','description','location','lat','lon','incident','publicText','confirmed','message','commandOnly'].some(k=>old[k]!==r[k])){
+     r.public=false;
+     next.activities.unshift({...event(r,'Public approval invalidated','Internal record changed; public preview approval withdrawn.',kind==='features'?r.id:r.featureId||null),public:false,publicText:'',relatedActivityId:kind==='activities'?r.id:null});
+    }
+   }
+  }
  }
  function releaseCandidates(previous,next){
   const prev=new Map([...previous.features.map(r=>['F:'+r.id,r]),...previous.activities.map(r=>['A:'+r.id,r])]);
