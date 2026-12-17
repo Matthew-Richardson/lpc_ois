@@ -134,15 +134,30 @@ function messagePage(){
 function ackMessage(aid){if(role!=='command')return;let n=structuredClone(db),a=n.activities.find(a=>a.id===aid&&a.message);if(!a||a.acknowledgedAt)return;a.acknowledgedAt=now();a.acknowledgedBy=person.name;a.acknowledgedById=person.id;a.acknowledgedByRole=roles[role];n.activities.unshift({...event(a,'Message acknowledged','Command acknowledged receipt of message '+aid,null),dept:a.dept,commandOnly:a.commandOnly,relatedActivityId:aid,shareInternal:a.shareInternal});if(commit(n))render()}
 
 
+
+ // Shared activity dashboard: pending intake is visible without creating duplicate activities.
+ function dashboardActivities(model){
+  const known=new Set(model.activities.map(a=>a.submissionId).filter(Boolean));
+  const incoming=(model.intake||[]).filter(r=>r.reviewState==='new'&&!known.has(r.id)&&canReviewIntake(r)).map(r=>({id:r.id,dept:r.dept,source:'SURVEY_'+r.mode.toUpperCase(),type:r.type,description:r.description,author:r.claimedReporter+' (unverified)',occurred:r.occurred,created:r.received,incident:'Routine operations',confirmed:false,public:false,significant:r.priority==='Urgent',shareInternal:false,intakePending:true}));
+  return [...model.activities.filter(view),...incoming].sort((a,b)=>String(b.occurred||b.created||'').localeCompare(String(a.occurred||a.created||'')));
+ }
+ function dashboardFilter(rows,q='',dept='',incident='',state='all'){
+  q=q.trim().toLowerCase();
+  return rows.filter(a=>(!dept||a.dept===dept)&&(!incident||a.incident===incident)&&(state==='all'||(state==='intake'?a.intakePending:state==='messages'?a.message&&!a.acknowledgedAt:state==='unconfirmed'?!a.confirmed:state==='approved'?approved(a):false))&&[a.description,a.type,a.source,a.author].join(' ').toLowerCase().includes(q));
+ }
+ function dashboardTable(rows){
+  return '<div class="tablewrap"><table><thead><tr><th>Occurred</th><th>Department / person</th><th>Activity</th><th>State</th><th></th></tr></thead><tbody>'+rows.map(a=>'<tr><td>'+E(String(a.occurred||'').replace('T',' '))+'</td><td>'+E(a.dept)+'<br><span class="muted">'+E(a.author||'Unknown')+'</span></td><td><b>'+E(a.type)+'</b><br>'+E(a.description)+'</td><td>'+(a.intakePending?'<span class="tag warn">Incoming · unverified</span>':a.message?'<span class="tag '+(a.acknowledgedAt?'good':'warn')+'">'+(a.acknowledgedAt?'Acknowledged':'Awaiting receipt')+'</span>':tags(a))+'</td><td>'+(a.intakePending?'<button data-open="intake">Review queue</button>':'<button data-aid="'+E(a.id)+'">Details</button>')+'</td></tr>').join('')+'</tbody></table></div>'+(rows.length?'':'<p>No matching activities.</p>');
+ }
+
 function commandWorkspace(){
  const incoming=pendingIntake(db);
  const messages=db.activities.filter(a=>a.message&&!a.acknowledgedAt&&view(a)).sort((a,b)=>(b.priority==='Urgent')-(a.priority==='Urgent')||b.created.localeCompare(a.created));
  const pending=db.features.filter(f=>f.active&&!f.confirmed&&view(f));
  const active=db.features.filter(f=>f.active&&view(f));
- const recent=db.activities.filter(view).sort((a,b)=>b.occurred.localeCompare(a.occurred));
- const incidents=[...new Set([...db.activities,...db.features].map(r=>r.incident).filter(Boolean))];
+ const recent=dashboardActivities(db);
+ const incidents=[...new Set([...recent,...db.features.filter(view)].map(r=>r.incident).filter(Boolean))];
  $('#main').innerHTML=heading('Command workspace','Continuous operations · Shared operational picture')+
- '<div class="grid">'+[['messages','Unacknowledged messages',messages.length],['features','Active features',active.length],['all','Activity history',recent.length],['pio','Approved public information',[...db.activities,...db.features].filter(approved).length]].map(([p,t,n])=>'<button class="tile" data-open="'+p+'"><span class="muted">'+t+'</span><b class="metric">'+n+'</b></button>').join('')+'</div>'+
+ '<div class="grid">'+[['messages','Unacknowledged messages',messages.length],['features','Active features',active.length],['all','Activity history',db.activities.filter(view).length],['pio','Approved public information',[...db.activities,...db.features].filter(approved).length]].map(([p,t,n])=>'<button class="tile" data-open="'+p+'"><span class="muted">'+t+'</span><b class="metric">'+n+'</b></button>').join('')+'</div>'+
  '<div class="commandgrid"><section class="panel"><h2>Quick activity</h2>'+universalEntry()+' </section>'+
  '<section class="panel"><h2>Needs attention <span class="tag warn">'+(messages.length+pending.length+incoming.length)+'</span></h2><p class="muted">Messages awaiting receipt and active reports awaiting confirmation. Acknowledgment is not verification.</p>'+
  (incoming.length?'<div class="queueitem"><b>'+incoming.length+' new submission(s)</b><p class="muted">Unverified field and general reports</p><button data-open="intake">Review incoming reports</button></div>':'')+messages.slice(0,5).map(a=>'<div class="queueitem"><b>'+E(a.priority||'Routine')+' · Message relay</b><p>'+E(a.description)+'</p><span class="muted">'+E(a.sender||a.author)+' · '+E(a.occurred)+'</span><div class="toolbar"><button data-ack="'+E(a.id)+'">Acknowledge</button><button data-aid="'+E(a.id)+'">Details</button></div></div>').join('')+
@@ -150,10 +165,10 @@ function commandWorkspace(){
  (!messages.length&&!pending.length&&!incoming.length?'<p>No outstanding messages or unconfirmed active features.</p>':'')+
  '<div class="toolbar"><button data-open="messages">All messages</button><button data-open="features">All features</button></div></section></div>'+
  '<section class="panel"><div class="sectionhead"><h2>Operations map</h2><button data-open="map">Open map</button></div>'+mapMarkup(active.filter(located),'commandmap',true)+'</section>'+
- '<section class="panel"><h2>Recent activity</h2><div class="toolbar"><input id="quicksearch" placeholder="Search recent activities"><select id="quickdept"><option value="">All departments</option>'+opts([...new Set(recent.map(a=>a.dept))])+'</select><select id="quickincident"><option value="">All incidents / routine</option>'+opts(incidents)+'</select><button data-open="all">Full history</button></div><div id="quickrows"></div></section>'+
+ '<section class="panel"><h2>Main activity dashboard</h2><div class="toolbar"><input id="quicksearch" placeholder="Search recent activities"><select id="quickdept"><option value="">All departments</option>'+opts([...new Set(recent.map(a=>a.dept))])+'</select><select id="quickincident"><option value="">All incidents / routine</option>'+opts(incidents)+'</select><select id="quickstate" aria-label="Activity state"><option value="all">All states</option><option value="intake">Incoming reports</option><option value="messages">Awaiting acknowledgment</option><option value="unconfirmed">Unconfirmed</option><option value="approved">Approved for public preview</option></select><button data-open="all">Full history</button></div><div id="quickrows"></div></section>'+
  '<section class="panel"><details><summary>Department workspaces & additional tools</summary><div class="toolgroup"><h2>Operational tools</h2><div class="compacttools">'+['features','team','pio'].filter(p=>access[role].includes(p)).map(p=>'<button data-open="'+p+'">'+E(shortNames[p]||pages[p])+'</button>').join('')+'</div><h2>Department workspaces</h2><div class="compacttools">'+['field','admin',...Object.keys(configs)].filter(p=>access[role].includes(p)).map(p=>'<button data-open="'+p+'">'+E(shortNames[p]||pages[p])+'</button>').join('')+'</div></div></details><details><summary>Development utilities</summary><p class="muted">Fictional browser-local data only.</p><button id="reset">Reset fictional demo</button></details></section>';
- const draw=()=>{let q=$('#quicksearch').value.toLowerCase(),d=$('#quickdept').value,i=$('#quickincident').value;let filtered=recent.filter(a=>(!d||a.dept===d)&&(!i||a.incident===i)&&[a.description,a.type,a.source,a.author].join(' ').toLowerCase().includes(q));$('#quickrows').innerHTML='<p class="muted">Showing '+Math.min(12,filtered.length)+' of '+filtered.length+' matching activities</p>'+aTable(filtered.slice(0,12));bind()};
- ['quicksearch','quickdept','quickincident'].forEach(k=>$('#'+k).oninput=draw);
+ const draw=()=>{let q=$('#quicksearch').value.toLowerCase(),d=$('#quickdept').value,i=$('#quickincident').value;let filtered=dashboardFilter(recent,q,d,i,$('#quickstate').value);$('#quickrows').innerHTML='<p class="muted">Showing '+Math.min(12,filtered.length)+' of '+filtered.length+' matching activities</p>'+dashboardTable(filtered.slice(0,12));bind();$('#quickrows').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>go(b.dataset.open))};
+ ['quicksearch','quickdept','quickincident','quickstate'].forEach(k=>$('#'+k).oninput=draw);
  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>go(b.dataset.open));
  document.querySelectorAll('[data-ack]').forEach(b=>b.onclick=()=>ackMessage(b.dataset.ack));
  $('#reset').onclick=()=>{if(confirm('Reset fictional prototype records?')&&commit(structuredClone(seed)))render()};
