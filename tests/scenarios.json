@@ -1,0 +1,650 @@
+[
+  {
+    "id": "EM-01",
+    "department": "OEM",
+    "title": "Briefing",
+    "description": "EXERCISE \u2014 Winter storm shift briefing completed; crews assigned.",
+    "workflow": "log",
+    "partners": [
+      "OEM",
+      "911 / Dispatch"
+    ],
+    "location": "Exercise Site 1",
+    "lat": 37.105000000000004,
+    "lon": -107.89800000000001,
+    "expected": "Description alone creates one confirmed report.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-02",
+    "department": "911 / Dispatch",
+    "title": "Dispatch relay",
+    "description": "EXERCISE \u2014 Exercise bus stalled on Aspen Loop; no injuries.",
+    "workflow": "located",
+    "partners": [
+      "OEM",
+      "911 / Dispatch"
+    ],
+    "location": "Exercise Site 2",
+    "lat": 37.11,
+    "lon": -107.896,
+    "expected": "Standalone report appears as one map marker.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-03",
+    "department": "Road & Bridge",
+    "title": "Tree obstruction",
+    "description": "EXERCISE \u2014 Pine Spur blocked by a fallen tree; crew requested.",
+    "workflow": "create",
+    "partners": [
+      "OEM",
+      "Road & Bridge"
+    ],
+    "location": "Exercise Site 3",
+    "lat": 37.115,
+    "lon": -107.894,
+    "expected": "One issue and one linked report share one marker.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-04",
+    "department": "Durango Fire",
+    "title": "Access assessment",
+    "description": "EXERCISE \u2014 Engine confirms emergency access at Pine Spur.",
+    "workflow": "link",
+    "partners": [
+      "OEM",
+      "Durango Fire"
+    ],
+    "location": "Exercise Site 4",
+    "lat": 37.120000000000005,
+    "lon": -107.89200000000001,
+    "expected": "Report links to existing issue without another issue or marker.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-05",
+    "department": "Communications",
+    "title": "Radio relay",
+    "description": "EXERCISE \u2014 West repeater intermittently unavailable; callback requested.",
+    "workflow": "message",
+    "partners": [
+      "OEM",
+      "Communications"
+    ],
+    "location": "Exercise Site 5",
+    "lat": 37.125,
+    "lon": -107.89,
+    "expected": "Receipt creates one audit entry and cannot be repeated.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-06",
+    "department": "Call Center",
+    "title": "Duplicate caller context",
+    "description": "EXERCISE \u2014 Second caller reports the same Pine Spur obstruction.",
+    "workflow": "link",
+    "partners": [
+      "OEM",
+      "Call Center"
+    ],
+    "location": "Exercise Site 6",
+    "lat": 37.13,
+    "lon": -107.888,
+    "expected": "Report links to existing issue without another issue or marker.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-07",
+    "department": "Public Health",
+    "title": "Clinic readiness",
+    "description": "EXERCISE \u2014 Exercise clinic operating on backup power.",
+    "workflow": "create",
+    "partners": [
+      "OEM",
+      "Public Health"
+    ],
+    "location": "Exercise Site 7",
+    "lat": 37.135,
+    "lon": -107.88600000000001,
+    "expected": "One issue and one linked report share one marker.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-08",
+    "department": "Human Services",
+    "title": "Warming center",
+    "description": "EXERCISE \u2014 Fictional warming center has twenty available spaces.",
+    "workflow": "create",
+    "partners": [
+      "OEM",
+      "Human Services"
+    ],
+    "location": "Exercise Site 8",
+    "lat": 37.14,
+    "lon": -107.884,
+    "expected": "One issue and one linked report share one marker.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-09",
+    "department": "Logistics",
+    "title": "Generator delivery",
+    "description": "EXERCISE \u2014 Generator delivered to exercise clinic.",
+    "workflow": "link",
+    "partners": [
+      "OEM",
+      "Logistics"
+    ],
+    "location": "Exercise Site 9",
+    "lat": 37.145,
+    "lon": -107.882,
+    "expected": "Report links to existing issue without another issue or marker.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-10",
+    "department": "GIS",
+    "title": "Correct location",
+    "description": "EXERCISE \u2014 Culvert damage belongs to Cedar Crossing, not Pine Spur.",
+    "workflow": "relink",
+    "partners": [
+      "OEM",
+      "GIS"
+    ],
+    "location": "Exercise Site 10",
+    "lat": 37.15,
+    "lon": -107.88000000000001,
+    "expected": "Only association changes; original identity, text and timestamps survive.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-11",
+    "department": "Road & Bridge",
+    "title": "Misassociated observation",
+    "description": "EXERCISE \u2014 Routine plowing report was attached to wrong closure.",
+    "workflow": "unlink",
+    "partners": [
+      "OEM",
+      "Road & Bridge"
+    ],
+    "location": "Exercise Site 11",
+    "lat": 37.155,
+    "lon": -107.878,
+    "expected": "Original report survives as a standalone located marker.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-12",
+    "department": "OEM",
+    "title": "Escalate field observation",
+    "description": "EXERCISE \u2014 Rising water now threatens access to fictional Birch Site.",
+    "workflow": "promote",
+    "partners": [
+      "OEM",
+      "911 / Dispatch"
+    ],
+    "location": "Exercise Site 12",
+    "lat": 37.160000000000004,
+    "lon": -107.876,
+    "expected": "Existing report becomes linked to one issue without duplicate entry.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-13",
+    "department": "Durango Fire",
+    "title": "Hazard cleared",
+    "description": "EXERCISE \u2014 Downed branch removed and access restored.",
+    "workflow": "resolve",
+    "partners": [
+      "OEM",
+      "Durango Fire"
+    ],
+    "location": "Exercise Site 13",
+    "lat": 37.165,
+    "lon": -107.87400000000001,
+    "expected": "Resolved issue is inactive and absent from default map, with history retained.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-14",
+    "department": "Road & Bridge",
+    "title": "Road reopened",
+    "description": "EXERCISE \u2014 Inspection completed; fictional road reopened.",
+    "workflow": "reopen",
+    "partners": [
+      "OEM",
+      "Road & Bridge"
+    ],
+    "location": "Exercise Site 14",
+    "lat": 37.17,
+    "lon": -107.872,
+    "expected": "Open road becomes inactive and history remains.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-15",
+    "department": "Communications",
+    "title": "Radio restored",
+    "description": "EXERCISE \u2014 Portable repeater operating; monitoring continues.",
+    "workflow": "status",
+    "partners": [
+      "OEM",
+      "Communications"
+    ],
+    "location": "Exercise Site 15",
+    "lat": 37.175000000000004,
+    "lon": -107.87,
+    "expected": "Status change produces exactly one audit entry.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-16",
+    "department": "911 / Dispatch",
+    "title": "Receipt acknowledgment",
+    "description": "EXERCISE \u2014 Confirm receipt of staging instructions from OEM.",
+    "workflow": "message",
+    "partners": [
+      "OEM",
+      "911 / Dispatch"
+    ],
+    "location": "Exercise Site 16",
+    "lat": 37.18,
+    "lon": -107.86800000000001,
+    "expected": "Receipt creates one audit entry and cannot be repeated.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-17",
+    "department": "Call Center",
+    "title": "No location needed",
+    "description": "EXERCISE \u2014 Shift handoff completed with no outstanding callbacks.",
+    "workflow": "log",
+    "partners": [
+      "OEM",
+      "Call Center"
+    ],
+    "location": "Exercise Site 17",
+    "lat": 37.185,
+    "lon": -107.866,
+    "expected": "Description alone creates one confirmed report.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-18",
+    "department": "Finance",
+    "title": "Cost tracking",
+    "description": "EXERCISE \u2014 Exercise fuel receipts reconciled for operational period.",
+    "workflow": "log",
+    "partners": [
+      "OEM",
+      "Finance"
+    ],
+    "location": "Exercise Site 18",
+    "lat": 37.190000000000005,
+    "lon": -107.864,
+    "expected": "Description alone creates one confirmed report.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-19",
+    "department": "Administration",
+    "title": "Staffing",
+    "description": "EXERCISE \u2014 Night shift roster complete; two relief staff available.",
+    "workflow": "log",
+    "partners": [
+      "OEM",
+      "Administration"
+    ],
+    "location": "Exercise Site 19",
+    "lat": 37.195,
+    "lon": -107.86200000000001,
+    "expected": "Description alone creates one confirmed report.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-20",
+    "department": "External Affairs",
+    "title": "Partner coordination",
+    "description": "EXERCISE \u2014 School district liaison provided exercise transport status.",
+    "workflow": "log",
+    "partners": [
+      "OEM",
+      "External Affairs"
+    ],
+    "location": "Exercise Site 20",
+    "lat": 37.2,
+    "lon": -107.86,
+    "expected": "Description alone creates one confirmed report.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-21",
+    "department": "Logistics",
+    "title": "Supply staging point",
+    "description": "EXERCISE \u2014 Sandbag pallets staged at fictional North Depot.",
+    "workflow": "located",
+    "partners": [
+      "OEM",
+      "Logistics"
+    ],
+    "location": "Exercise Site 21",
+    "lat": 37.205,
+    "lon": -107.858,
+    "expected": "Standalone report appears as one map marker.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-22",
+    "department": "Public Health",
+    "title": "Shared facility issue",
+    "description": "EXERCISE \u2014 Clinic refrigeration temperatures remain stable.",
+    "workflow": "link",
+    "partners": [
+      "OEM",
+      "Public Health"
+    ],
+    "location": "Exercise Site 22",
+    "lat": 37.21,
+    "lon": -107.85600000000001,
+    "expected": "Report links to existing issue without another issue or marker.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-23",
+    "department": "Human Services",
+    "title": "Shelter transport",
+    "description": "EXERCISE \u2014 Accessible transport request linked to warming center issue.",
+    "workflow": "link",
+    "partners": [
+      "OEM",
+      "Human Services"
+    ],
+    "location": "Exercise Site 23",
+    "lat": 37.215,
+    "lon": -107.854,
+    "expected": "Report links to existing issue without another issue or marker.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-24",
+    "department": "GIS",
+    "title": "Unlocated issue",
+    "description": "EXERCISE \u2014 Radio outage extent unknown; field point remains useful.",
+    "workflow": "unlocated_link",
+    "partners": [
+      "OEM",
+      "GIS"
+    ],
+    "location": "Exercise Site 24",
+    "lat": 37.22,
+    "lon": -107.852,
+    "expected": "Located report linked to unlocated issue retains its report marker.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-25",
+    "department": "Road & Bridge",
+    "title": "Correct point",
+    "description": "EXERCISE \u2014 Exercise bridge inspection point corrected after field check.",
+    "workflow": "coordinates",
+    "partners": [
+      "OEM",
+      "Road & Bridge"
+    ],
+    "location": "Exercise Site 25",
+    "lat": 37.225,
+    "lon": -107.85000000000001,
+    "expected": "Valid pair replaces issue coordinates and records history.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-26",
+    "department": "Durango Fire",
+    "title": "Remove uncertain geometry",
+    "description": "EXERCISE \u2014 Text location retained while inaccurate map point removed.",
+    "workflow": "clear_coordinates",
+    "partners": [
+      "OEM",
+      "Durango Fire"
+    ],
+    "location": "Exercise Site 26",
+    "lat": 37.230000000000004,
+    "lon": -107.848,
+    "expected": "Both blank coordinates remove point and preserve text location.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-27",
+    "department": "OEM",
+    "title": "Significant impact",
+    "description": "EXERCISE \u2014 Exercise evacuation access corridor has become impassable.",
+    "workflow": "significant",
+    "partners": [
+      "OEM",
+      "911 / Dispatch"
+    ],
+    "location": "Exercise Site 27",
+    "lat": 37.235,
+    "lon": -107.846,
+    "expected": "Significant filter finds the urgent report.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-28",
+    "department": "Road & Bridge",
+    "title": "Field submission",
+    "description": "EXERCISE \u2014 Exercise collector reports fresh debris on Willow Lane.",
+    "workflow": "submission",
+    "partners": [
+      "OEM",
+      "Road & Bridge"
+    ],
+    "location": "Exercise Site 28",
+    "lat": 37.24,
+    "lon": -107.84400000000001,
+    "expected": "Two imports yield one confirmed report, unchanged raw content and no issue.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-29",
+    "department": "OEM",
+    "title": "Agency submission",
+    "description": "EXERCISE \u2014 Exercise agency reports generator availability by radio.",
+    "workflow": "submission",
+    "partners": [
+      "OEM",
+      "911 / Dispatch"
+    ],
+    "location": "Exercise Site 29",
+    "lat": 37.245000000000005,
+    "lon": -107.842,
+    "expected": "Two imports yield one confirmed report, unchanged raw content and no issue.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-30",
+    "department": "Call Center",
+    "title": "Rejected legacy submission",
+    "description": "EXERCISE \u2014 Historical rejected exercise submission must stay unimported.",
+    "workflow": "rejected_submission",
+    "partners": [
+      "OEM",
+      "Call Center"
+    ],
+    "location": "Exercise Site 30",
+    "lat": 37.25,
+    "lon": -107.84,
+    "expected": "Previously rejected submission is not imported.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-31",
+    "department": "OEM",
+    "title": "Recorded earlier",
+    "description": "EXERCISE \u2014 Overnight exercise coordination entered after shift change.",
+    "workflow": "backdated",
+    "partners": [
+      "OEM",
+      "911 / Dispatch"
+    ],
+    "location": "Exercise Site 31",
+    "lat": 37.255,
+    "lon": -107.83800000000001,
+    "expected": "Occurred time is retained and sorting uses that time.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-32",
+    "department": "Communications",
+    "title": "Literal text",
+    "description": "EXERCISE \u2014 Exercise radio message includes <script>alert(1)</script> & quotes.",
+    "workflow": "escaping",
+    "partners": [
+      "OEM",
+      "Communications"
+    ],
+    "location": "Exercise Site 32",
+    "lat": 37.26,
+    "lon": -107.83600000000001,
+    "expected": "User text is escaped when rendered.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-33",
+    "department": "Road & Bridge",
+    "title": "Reject invalid point",
+    "description": "EXERCISE \u2014 Latitude 137 is invalid and must not replace a bridge point.",
+    "workflow": "invalid_coordinates",
+    "partners": [
+      "OEM",
+      "Road & Bridge"
+    ],
+    "location": "Exercise Site 33",
+    "lat": 37.265,
+    "lon": -107.834,
+    "expected": "Invalid coordinate update is rejected without mutation.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-34",
+    "department": "OEM",
+    "title": "Missing issue location",
+    "description": "EXERCISE \u2014 An issue can be created without a location and placed later.",
+    "workflow": "missing_location",
+    "partners": [
+      "OEM",
+      "911 / Dispatch"
+    ],
+    "location": "Exercise Site 34",
+    "lat": 37.27,
+    "lon": -107.83200000000001,
+    "expected": "Blank issue location is rejected without mutation.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-35",
+    "department": "911 / Dispatch",
+    "title": "Unknown issue",
+    "description": "EXERCISE \u2014 Stale link to a deleted exercise record must be rejected.",
+    "workflow": "missing_link",
+    "partners": [
+      "OEM",
+      "911 / Dispatch"
+    ],
+    "location": "Exercise Site 35",
+    "lat": 37.275,
+    "lon": -107.83000000000001,
+    "expected": "Unknown association is rejected without mutation.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  },
+  {
+    "id": "EM-36",
+    "department": "Logistics",
+    "title": "Repeat note",
+    "description": "EXERCISE \u2014 Resource delivery note recorded without changing issue status.",
+    "workflow": "note",
+    "partners": [
+      "OEM",
+      "Logistics"
+    ],
+    "location": "Exercise Site 36",
+    "lat": 37.28,
+    "lon": -107.828,
+    "expected": "Note produces history even when issue fields do not change.",
+    "simplicity": "No approval step. Enter report text once; reuse it for linking and issue creation.",
+    "click_budget": "Routine log: one Save after typing. Existing link: Details, select record, Save (three actions). Existing report association: Link record, select, Save (three actions).",
+    "duplicate_entry": "Preserve report text, author and occurrence time; select existing issue rather than retype incident facts."
+  }
+]
