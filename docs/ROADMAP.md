@@ -2,6 +2,99 @@
 
 Simplicity remains the primary goal: department workspaces for sharing and tracking during an incident. No publishing or general approval workflow is planned. County GIS and ReadyLaPlata are read-only map layers.
 
+## Completed — Open and last 24 hours, and the filter row, 2026-12-20
+
+- Replaced Since incident start (confusing with overlapping incidents) with Open and last 24 hours: everything still open plus anything logged or changed in the last day. Not tied to any incident; Incident start and end remain bookmarks in Dates.
+- The counts and the tools (Dates, Open and last 24 hours, Export, department log) are on separate rows, so the department button is no longer cramped.
+- Possible next: let Export and Print summary follow it too (they follow Dates now).
+
+## Completed — blank test incident, 2026-12-20
+
+- + New under Test incident starts a blank test incident; the one it replaces can be brought back once.
+
+## Completed — Critical in six groups, and what is near a record, 2026-12-20
+
+- Critical layers folded into six groups that open in place; churches, paging and microwave towers, transmission towers, and city-owned sites were dropped.
+- Pressing an activity or its pin on Critical lists the infrastructure inside its zone or within ¼, ½, or 1 mile.
+
+## Completed — zones only on the Zone page, centered names, Critical, 2026-12-20
+
+- Zones are drawn and reshaped only on the Zone page; Activity follows them, changes status, accepts requests, and marks an alert sent.
+- Zone pins and names sit in the middle of each outline.
+- Every active zone card says Alert sent with the time, or No alert sent.
+- Critical tab: county critical infrastructure (read only) beside the current activity, with OEM GeoJSON and CSV import kept in this browser.
+
+## Proposed — Critical next steps
+
+- Show the Near summary on the card in Activity too, if it proves useful on Critical.
+- Shared imports once there is hosting and shared storage (imports are per browser now). Atmos and LPEA could provide their own layers or services.
+- Esri shapefile or feature-service URL import.
+
+## Completed — zone checks, new numbers, alert sent, 2026-12-20
+
+- Double-click finishes a zone outline (Zone page).
+- Saving or posting a zone shows a check first; new and reshaped zones get the next unused number, which can be changed.
+- Split no longer renames the other part by editing one shared name.
+- Mark alert sent on zones.
+
+## Completed — tool strip at the pressed spot, and Undo, 2026-12-20
+
+- Pressing an empty spot opens the left map tool strip there instead of a popup, showing group names and a close button; the next tool starts at that spot.
+- Undo after accepting, assigning, or reassigning a request, Track as issue, Edit details, a location change, an update, a contact, and road line changes.
+
+## Completed — map press and Remove pin, 2026-12-20
+
+- Pressing an empty spot on the map offers everything the workspace can start there (its reports, map tools, and drawing an evacuation zone or road mark from that spot); with a report open it moves the pin.
+- Remove pin is a red × inside the Location box.
+
+## Completed — account names, 2026-12-20
+
+- Create evacuation zone on a message opens the Zone page and links the message on save.
+- Accounts for every workspace given by the owner; Viewer has no name.
+- Accounts are written First L. (Department). OEM has Matthew R., Ben R., and Rob F., chosen in the workspace picker. Older demo names are shown as the new ones without changing saved records.
+
+## Completed — who has a request, pin list marks, Public view toggle, 2026-12-20
+
+- A request names the account that accepted it, and the one that completed it, on the card and pin for everyone.
+- A shared pin's list marks the rows that are Urgent or Public. Public view is an on/off button.
+- Built and removed the same day at the owner's request: alert areas on the Zone page (buffers on rivers and roads, countywide), and assigning a request to a named person.
+
+Still open: names are the demo users in the permissions table; there is no sign-in, so whoever opens a workspace is its first person.
+
+## Completed — LPCAlert as a writing page, and public marks, 2026-12-20
+
+- The LPCAlert page no longer drafts messages. It is a place to write, with the map, nearby streets, reminders, and an IPAWS settings guide.
+- Public issues have a tag, a mark on their pin, and a count.
+
+## Completed — Zone page, LPCAlert page, and Regroup link, 2026-12-20
+
+- OEM edits zones on their own page, with the tools of the county's zone editor. The records are the same ones in Activity.
+- OEM drafts LPCAlerts and IPAWS wording, and copies it into Regroup (the drafting has since been replaced, above).
+- Urgent and Public no longer look already on.
+
+Not started, and needs the owner's decision: saving zones to the county's live layer (needs an ArcGIS sign-in), and sending alerts from here.
+
+## Completed — public map and map tools, 2026-12-20
+
+- Public view on every map. (A GIS workspace was built and removed the same day at the owner's request.)
+- Public on/off button: OEM on every issue, Road & Bridge on road issues. The public map follows the record. (A review page with two maps was built first and replaced the same day.)
+- Each workspace has its own map tools, grouped, on a narrow strip that opens on hover. The pointer has a clear Select state.
+- Public button on the forms that start an issue; clearer Urgent and Public buttons; Remove pin clears the address.
+- Key choices, location, and Urgent come before the message in every report.
+- POD is its own activity type and map tool, and the only place supplies are picked. Check-in location has a map tool.
+- Activity cards are flat rows with more space, firmer lines, bold titles, and shaded section headings.
+
+Not started, and needs the owner's decision: sending public items to ReadyLaPlata or a county GIS layer.
+
+## Completed — forms, attachments, compact cards, zone and point tools, 2026-12-20
+
+- The forms say what is sent, what is waiting, and that it sends by itself; they check that the site answers.
+- Photos and video show on cards, the map, and in the history, and enlarge in place.
+- Shorter cards; Action required under the counts.
+- Evac zone (Incident, Zone, Active, Status) and Mark road split into Stretch and Point.
+
+Still needed for real use: hosting and shared storage, so photos and reports from a phone reach other devices.
+
 ## Completed — delete and restore, 2026-12-19
 
 - OEM can delete an issue, report, message, or single entry. It leaves the map and is kept, with who, when, and why.
@@ -13,7 +106,7 @@ Simplicity remains the primary goal: department workspaces for sharing and track
 
 ## Completed — tutorial, 2026-12-19
 
-- One walkthrough of 37 steps at the top of the page, on practice records that are never saved, with permissions for each workspace.
+- One walkthrough of 40 steps at the top of the page, on practice records that are never saved, with permissions for each workspace.
 - The page dims around the part being taught, and labeled arrows point at each thing to press.
 
 ## Completed — records picked on the map, 2026-12-19

@@ -6,6 +6,10 @@
 
 In the main app, use **Test incident** below the header. Current · Fall flood returns to the original browser records. Wildfire, Flood · August and Plane crash / MCI each start with 221 or 222 activities and save separately. Switching reloads the page, keeps the workspace and clears unsubmitted drafts and filters. The main app retains its usual map and same-browser tab behavior.
 
+## Blank test incident
+
+**+ New** under Test incident opens an empty test incident with only the sample Address Book. Pressing it again starts another blank one; the message that follows offers Bring back the last one, once. The current fall flood and the drills are not touched.
+
 ## Standalone offline copies
 
 Open [Wildfire](../exercises/wildfire.html), [Flood](../exercises/flood.html) or [Plane crash and mass casualties](../exercises/mci.html) in a browser. Rebuild them from the working index.html with `node scripts/exercises.cjs` at the project root. Each file is a separate fictional replay. Sites, times, hazards and decisions are invented for testing. Do not use these locations or reports for response.

@@ -2,7 +2,7 @@
 
 A browser-local prototype for La Plata County, loaded with a sample of the October and November 2026 flooding. It is an internal, command-style tool for sharing information during an incident. Only a description is ever needed to post. **Simplicity is the primary product goal.**
 
-Use **Test incident** below the header to switch between the current fall flood and four [fictional drills](docs/EXERCISES.md). Each saves separately in this browser. Switching reloads the page and keeps your workspace. Submit any draft you want to keep first.
+Use **Test incident** below the header to switch between the current fall flood and four [fictional drills](docs/EXERCISES.md), or press **+ New** for a blank test incident (each press starts another blank one; the last one can be brought back once). Each saves separately in this browser. Switching reloads the page and keeps your workspace. Submit any draft you want to keep first.
 
 **New here?** Press **Tutorial** in the header. It walks through every main feature on practice records, so nothing is saved, and shows what each workspace can do.
 
@@ -12,7 +12,7 @@ Choose a workspace at the top right, or bookmark its address.
 
 | Workspace | Address | What it does |
 | --- | --- | --- |
-| OEM (admin) | `#oem` | Keeps the OEM log, creates and assigns issues, edits everything |
+| OEM (admin) | `#oem` (Matthew R.), `#oem/2` (Ben R.), `#oem/3` (Rob F.) | Keeps the OEM log, creates and assigns issues, edits everything |
 | Call Center | `#call-center` | Logs calls and flags the ones that need help |
 | DECC | `#decc` (old `#911` links still work) | Logs incidents, asks questions |
 | Radio Room | `#radio-room` | Logs radio messages, for everyone or a named person |
@@ -24,6 +24,11 @@ Choose a workspace at the top right, or bookmark its address.
 Each department tells everyone else what it is doing. One screen has a New activity button, one shared feed, and the map.
 
 - **Incident start and end**: an OEM log entry. OEM opens New activity, presses **Type**, and picks Incident start or Incident end. It posts as significant with a date and time, which can be set earlier. Nothing else changes for anyone.
+- **Zone** (OEM, a tab at the top): the only place zones are drawn or reshaped. Draw a zone or use a point and radius, then move corners, split, carve, erase, or merge. Saving updates the same zones everyone sees in Activity, where people follow them, change status, accept requests, and mark an alert sent. Every active zone card says Alert sent with the time, or No alert sent. It does not change the county's map.
+- **Open and last 24 hours** (in the row with Dates): a clean view without wiping anything or picking an incident. It shows everything still open (active issues, open requests, crew reports waiting for review) plus anything logged or changed in the last 24 hours. Press it again for everything.
+- **Critical** (every workspace, a tab at the top): the county's public critical infrastructure from county GIS in six groups (emergency services, LPEA and Tri-State electric, natural gas, water and sewer, communications, and schools, sites, and transport), with the current activity listed beside it. Pressing an activity or its pin shows what infrastructure is inside its zone or within ¼, ½, or 1 mile. Read only. OEM can import more layers as GeoJSON or CSV, kept in this browser. Atmos gas lines are not in the public data.
+- **LPCAlert** (OEM, a tab at the top): a place to write public alerts by hand, one side for LPCAlerts (306 characters with the prefix) and one for IPAWS (90 and 360). It counts characters and shows the map, nearby streets, road closures, open shelters, FEMA reminders, and a quick guide to IPAWS settings. Press a street to put it in the message. It never sends anything: copy the words into Regroup, then log it as sent.
+- **Regroup** (OEM): opens a new message in Regroup in a new tab. Regroup asks for your own sign-in.
 - **Address Book**: a tab at the top. Anyone can add a contact; the department that added it, or OEM, can edit or remove it. OEM can import a CSV (column names such as Name, Organization, Position, Phone, Email, Notes, in any order; Outlook and Google lists work). Anyone can export.
 - **Delete** (OEM): View record, Delete takes a record off the map and the list for everyone. It is kept with who, when, and why, and **Deleted**, beside the counts, restores it.
 - **Export**: beside Dates. Opens ICS 201, 205A, 209, and 214 filled in from the records, downloads CSV files (activity, issues and zones, requests, Address Book), or prints a one-page summary. ICS 213 and 213RR are under an entry's **View record**. Blank boxes are shaded and can be typed in before printing.
@@ -31,22 +36,26 @@ Each department tells everyone else what it is doing. One screen has a New activ
 - **Dates**: beside the counts. Pick From and To, or press a logged incident to fill them in, and the feed, counts, and map show only records with activity in that range. A To time shows the recorded status at that time. For records changed since then, clear Dates before editing. Press **Dates** again, or **Clear dates**, to turn it off. Reports and files are under **Export**; its **Print summary** makes a handoff sheet: current evacuations, open requests, roads, and issues, then the significant entries and status changes in those dates. Caller names and numbers are left out.
 - **Search** matches phone numbers with or without punctuation and finds animal feed by either hay or feed. Choosing a count clears the prior search and department filter. Type after choosing a count to search within it.
 - **Map** opens on what is active. Pins that would overlap share one, led by the most serious record. The number counts active records, an amber ring means a field report to review, a purple dot an open request, and a red dot something urgent. Rest the mouse on a pin, or press it, for the list, or **Zoom in here**. Routine log entries stay behind **Show log entries**.
-- **New activity**: the one button everyone starts with. It opens set to what your department logs most. Type and press **Submit**. Tabs switch to a situation update or another kind of entry; Type, Location, Request assistance, Details, and Urgent are optional. **Undo** takes an entry back if nothing else has changed since.
+- **New activity**: the one button everyone starts with. It opens set to what your department logs most. The choices that matter most come first, then location, **Request assistance** and **Urgent**, then the message and **Submit**. All of the choices are optional. Tabs switch to another kind of entry. **Undo** takes an entry back if nothing else has changed since.
 - **Suggestions**: as you type, a button may offer to ask the right department or add the report to an issue that is already open. Ignore it if it is wrong.
 - **Your log**: the button at the end of the counts (for example Show Call log only) shows only what your department logged or handles.
-- **Request assistance**: optional, one press. For calls, choosing the call type suggests a department; change or clear it. The entry shows "Assigned to Road & Bridge" and goes under **Action required** for them, and stays on top when they search or press a count it matches. They press **Accept**, then **Complete**, and everyone sees each step. For a resource request, **Report progress or result** lets the recipient post a partial delivery and keep it open. Completing without a result records that distinction.
+- **Request assistance**: optional, one press. For calls, choosing the call type suggests a department; change or clear it. The entry shows "Assigned to Road & Bridge" and goes under **Action required** for them, and stays on top when they search or press a count it matches. They press **Accept**, then **Complete**, and everyone sees each step, with the account that accepted it: "In progress: Ben R. (OEM)". For a resource request, **Report progress or result** lets the recipient post a partial delivery and keep it open. Completing without a result records that distinction.
 - **Urgent**: on every update, request, and change form. It marks that entry red until a newer routine update.
 - **Dark mode**: the button at the top right. It starts with the device's setting and is remembered in that browser.
-- **Activity**: newest first. Each card shows its **Initial entry**, then a marked block with the latest change and exactly what it was. New and changed cards appear on their own and flash once. Everything about the same issue stays on one card.
+- **Activity**: newest first. A new card is marked **Initial entry**. Once something changes, the card shows the latest change and exactly what it was; how it began stays in Activity history. Photos and video show on the card, the map, and in the history; press one to enlarge it. Anything waiting on you is under **Action required**, below the counts. New and changed cards appear on their own and flash once. Everything about the same issue stays on one card.
 - **Link to an issue**: OEM (and Road & Bridge for road matters) can turn a message into an issue, or add it to one already open, right on its card. When a message mentions something like an evacuation, the button says Create evacuation zone.
-- **One card per place**: a shelter or facility lists everything offered there, such as Shelter, Check-in, Sandbags, and Water. Press the card, **Update**, then **Change services here**. Rule of thumb: *offered here, add it to the place; wrong here, make an issue.* The map shows one pin with a number for everything at that spot.
+- **One card per place**: a shelter or check-in location has its own card. Something wrong there, such as a water main break, is its own issue.
+- **POD** (point of distribution): where people pick up supplies. Choose **POD** in New activity or on the map under **Sites**, then pick Sandbags, Water, Food, Medical, or Other. To change them, press the card, **Update**, then **Change supplies here**.
 - **Big picture**: the counts across the top. Press one to show only those in the feed and on the map. Crew reports waiting for review are found here.
-- **Evacuation zones**: each pin has an outline colored by its status, with the number of county address points and parcels inside. A solid outline is the county's own live zone; a dashed one is an example for practice. GIS manages the real boundaries. Turn outlines off under **Layers**.
+- **Evacuation zones**: each pin has an outline colored by its status, with the number of county address points and parcels inside. A solid outline is the county's own live zone; a dashed one was drawn here or is an example for practice. OEM draws one with **Evac zone** on the map: press the corners, then fill in Incident, Zone, Status, and whether it is public.
+- **Map tools**: the narrow strip on the left of the map. Rest the mouse on it to see the names, and on a group to open it (press on a touch screen). Choose a tool, then press the map, and the report opens with its type and place filled in. OEM has Shelter, POD, Check-in location, and Staging area under **Sites**. **Select**, at the top, puts any tool away.
+- **Public: on/off**: a button among a card's actions. OEM has it on every issue, Road & Bridge on its road issues. While it is on, the public map shows the issue's status and place and follows it. Public issues carry a teal Public tag, a globe on their pin, and their own count. Nothing is sent outside this tool.
+- **Public view**, above the map, shows only what is public.
 - **Measure**: on the map. Distance, Area, or Radius; Area and Radius can also count addresses and parcels. **Done** or Esc clears it.
 - **Search**: any words in any order. "County Road 250" and "CR 250" find the same things.
 - **On a phone**: the **Map** button at the top goes to the map and back.
 - **Location**: optional everywhere. An issue without a map point says **Not on map**. Type an address, road, crossing, or place and choose a match, pick a point, or use the device's location. Drag the pin to correct it. A whole-road match only marks the road, so drag the pin to the spot.
-- **Map**: press an empty spot to start an activity there, or a marker to act on it. Squares are issues and circles are messages. The symbols match the cards and counts, and the Legend button names the ones showing.
+- **Map**: press a marker to act on it, or a tool on the left to add something. Right-click (or hold on a touch screen) also starts an activity there. Squares are issues and circles are messages. The symbols match the cards and counts, and the Legend button names the ones showing.
 
 ### Card menus
 
@@ -72,7 +81,7 @@ The yellow band opens two send-only forms in a new tab:
 - **IMT message** (`?form=message`): for Incident Management Team members. It needs a name and a message, goes to OEM, and shows the sender's name.
 - **Road crew report** (`?form=crew`): what it is, a location, and photos or video from the form's own camera. The camera waits for the device's location, so everything it takes is geotagged. It waits for Road & Bridge to approve or reject.
 
-Both forms work without a signal after being opened once with one. Reports are saved on the device and sent when signal returns and the form is open. See [field process](docs/FIELD_REPORTS.md).
+Both forms work without a signal after being opened once with one. Reports, photos, and video are saved on the device and sent automatically when signal returns, as long as the form is open or is opened again. The box at the top of the form says what is sent and what is waiting. **Test: try it without signal** shows how it works. See [field process](docs/FIELD_REPORTS.md).
 
 Both save in this browser only, so the links cannot be used from another device yet. That needs hosting over HTTPS, shared storage, and access control. Photos and video stay in the browser that sent them.
 
@@ -109,7 +118,7 @@ Windows open in the same browser update each other live, so two workspaces can b
 python3 scripts/check.py
 ```
 
-This runs 299 automated checks with Node 18+ (no npm install); 5 are wording examples the suggestions are known to miss and are reported as skipped. See [QA results](docs/QA_RESULTS.md) for what was checked and remaining limitations. Research references and the acceptance criteria are in [Design review](docs/DESIGN_REVIEW.md).
+This runs 356 automated checks with Node 18+ (no npm install); 5 are wording examples the suggestions are known to miss and are reported as skipped. See [QA results](docs/QA_RESULTS.md) for what was checked and remaining limitations. Research references and the acceptance criteria are in [Design review](docs/DESIGN_REVIEW.md).
 
 If storage cannot be read, the application blocks saving and displays a warning. Copy unsaved drafts before reloading; do not clear existing storage as a recovery step. This remains a single-browser exercise prototype, not a shared operational database.
 

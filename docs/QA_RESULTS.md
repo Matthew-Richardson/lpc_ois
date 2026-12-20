@@ -1,5 +1,139 @@
 # Iteration results — 2026-12-18
 
+## Open and last 24 hours, and the filter row, 2026-12-20
+
+Automated: 356 checks: 351 pass, 0 fail, 5 skipped. In the in-app browser: as OEM the sample feed went from 45 to 30 cards with Open and last 24 hours on; the title and button said so. The counts sit on their own rows and the tools on one row below a thin line, with Show OEM log only at the right, at 1440 px for OEM and Call Center and at 375 px for OEM and Viewer.
+
+Not checked: other workspaces at in-between widths (about 900–1250 px).
+
+## Blank test incident, 2026-12-20
+
+Automated: 355 checks: 350 pass, 0 fail, 5 skipped. In the in-app browser as OEM: + New opened a blank incident (0 issues, 0 activities, 5 sample contacts). After one entry, + New again was blank and offered Bring back the last one, which restored that entry. The test copies were removed afterward.
+
+## Critical in six groups, and Near, 2026-12-20
+
+Automated: 354 checks: 349 pass, 0 fail, 5 skipped. In the in-app browser as OEM at 1440 px and 375 px (dark): six group rows, Layers opened one group at a time. JUN-1 from the list showed water and sewer lines inside its outline. CR 213 #2 within ½ mile listed a law enforcement site, a medical facility, an LPEA primary substation, water and sewer lines, water wells, county sites, a UMTRA site, and a bridge, with distances; 1 mile and ¼ mile re-asked. Pressing a pin on the map did the same. A test CSV import showed in Near and was removed with Undo. On a phone the six header tabs wrap to two lines. Test data and imports were removed afterward.
+
+Not checked: very large zone outlines from the county (they are thinned to about 300 corners before asking); touch screens, Safari, Firefox.
+
+## Zones only on the Zone page, centered names, alert tags, Critical, 2026-12-20
+
+Automated: 353 checks: 348 pass, 0 fail, 5 skipped. In the in-app browser as OEM at 1440 px (dark): Activity had no Evacuation zone tab or Evac zone tool; zone pins and JUN-1 sat inside their outlines (one older pin moved about 1.1 km to its outline's middle); zone cards showed No alert sent. Critical loaded the county layers with counts (for example 34 fire stations, 19 substations, 99 transmission lines, 337 water lines); water wells and gas wells loaded once zoomed in. A GeoJSON and a CSV import showed, and remove with Undo worked. A map popup's Show in Activity opened the card in front. Viewer saw Critical without Import. At 375 px in light mode the map comes first, then the list. Test data and the test imports were removed afterward.
+
+Not checked: touch screens, Safari, Firefox; very large imports near the browser's storage limit; county service outages (each layer says unavailable).
+
+## Zone checks, new numbers, and alert sent, 2026-12-20
+
+Automated: 351 checks: 346 pass, 0 fail, 5 skipped. In the in-app browser at 1440 px, dark, as OEM: a real double-click closed outlines on the Zone page and with the Evac zone tool. Splitting Meadowbrook showed the check with MEA-1 and MEA-2 and saved both; splitting MEA-1 again offered MEA-3 and MEA-4. A status-only change listed the status and renamed nothing; Back saved nothing. A new zone posted after its check as FAL-1; redrawing it from its card offered FAL-2. Mark alert sent on the Zone page showed Alert sent on the zone row and card, with the history kind Alert sent. Test data was restored afterward.
+
+Not checked: phone width for the check box; Carve, Erase, Merge, and Remove overlap renames by hand (covered by the same code path).
+
+## Tool strip at the pressed spot, and more Undo, 2026-12-20
+
+Automated: 350 checks: 345 pass, 0 fail, 5 skipped. In the in-app browser at 375 and 1440 px, light and dark, as OEM: an empty-map press ringed the spot and opened the strip with its group names and a close ×; Sites, then Shelter, opened its report there; the × closed it; Measure line took the spot as its first point; Esc and Select closed it. Accepting a request offered Undo, which put it back and said Undone. A two-button message (View it, Undo) fit at both widths. Test data was restored afterward.
+
+Not checked by hand: each Undo added to Edit details, location, contacts, assign, reassign, and road lines (covered by source checks only).
+
+## Every action in the map press menu, 2026-12-20
+
+Automated: 349 checks: 344 pass, 0 fail, 5 skipped. In the in-app browser at 375 and 1440 px, light and dark: listed the popup for every workspace (Viewer opens none) and compared it with New activity and the map tools; OEM and Road & Bridge also list Draw evac zone from here (OEM) and Closed or Restricted point and stretch. Closed stretch from here started on Main Ave at the pressed spot, and Draw evac zone from here placed the first corner; both were put away without saving. The map buttons hide while the menu is open and return when it closes.
+
+## Remove pin inside the Location box, 2026-12-20
+
+Automated: 349 checks: 344 pass, 0 fail, 5 skipped. In the in-app browser at 375 and 1440 px, light and dark: the × shows inside the box once there is a pin or an address, clears both, and puts the cursor back in the box; it also shows on the Road crew report form. Nothing was saved or sent.
+
+## Map press and Remove pin, 2026-12-20
+
+Automated: 349 checks: 344 pass, 0 fail, 5 skipped. A new check covers the empty-map press and the Remove pin button.
+
+In the in-app browser at 375 and 1440 px, light and dark, as OEM: an empty-map press opened Selected location with New activity here, Shelter, POD, Check-in location, Staging area, and Other issue; Shelter opened its report with the pin and nearest place; a second press moved the pin; Remove pin, in the Location row, cleared the pin and the address; pressing the map to close the popup opened nothing new. Nothing was saved.
+
+Not checked: touch screens, Safari, Firefox.
+
+## Evacuation zone from a message, and all account names, 2026-12-20
+
+Automated: 348 checks: 343 pass, 0 fail, 5 skipped. New checks cover every workspace's account names, Viewer shown without a name, and the flag and save code for a zone from a message.
+
+In the in-app browser at 1440 px: Radio Room posted an evacuation request for a place; OEM pressed Create evacuation zone, the Zone page opened near it with Linked to, a four-corner outline was saved, and the message was on the new zone's card. The picker listed the new names, with Viewer (view only) alone. Test data was restored.
+
+## Account names, 2026-12-20
+
+Automated: 346 checks: 341 pass, 0 fail, 5 skipped. Checks now expect First L. (Department), cover Matthew R., Ben R., and Rob F., and show older saved names as the new accounts.
+
+In the in-app browser at 1440 px, light and dark: `#oem/2` opened as Ben R.; the picker listed every account; Ben R. accepted a Call Center request; Call Center saw In progress: Ben R. (OEM) on the label and change line. Older sample entries in this browser showed Matthew R. (OEM), Casey M. (Call Center), and so on. Test data was restored.
+
+## Who has a request, pin list marks, Public view toggle, 2026-12-20
+
+Automated: 346 checks: 341 pass, 0 fail, 5 skipped (known wording misses). A new check covers In progress: you, the accepting account as seen by its own department and by OEM, and Completed by. Alert areas and assigning to a named person were built, then removed at the owner's request, with their checks.
+
+In the in-app browser at 1440 px: OEM accepted a Call Center request and saw In progress: you; Call Center saw the accepting account on the card. A shared pin listed Urgent and Public on the right rows, and Public view showed off and on. The Zone page no longer has Alert area. Test data was restored.
+
+Not checked: phones, Safari, Firefox.
+
+## LPCAlert as a writing page, and public marks, 2026-12-20
+
+Automated: 344 checks: 339 pass, 0 fail, 5 skipped (known wording misses). The checks that covered drafted wording were removed with it.
+
+In the in-app browser at 390, 1024, and 1440 px, light and dark: wrote on both sides, put a street in at the cursor and undid it, pointed at a street to see it on the map, chose a zone, a pin, and an empty spot, logged an alert and undid it, cleared one side, and went through the tutorial step without losing typed words. Streets for the Hermosa zone and for a spot near CR 250 came from the live county layer. The Public tag, globe, and count matched in OEM, Road & Bridge, Call Center, and Viewer.
+
+Not checked: pasting into Regroup or sending through IPAWS, how Regroup itself counts the prefix, real phones, Safari, Firefox. Street sides are worked out from the shape, so a street that wraps around a zone is listed on one side only.
+
+## Zone page, LPCAlert page, and Regroup link, 2026-12-20
+
+Automated: 342 checks: 337 pass, 0 fail, 5 skipped (known wording misses). The alert wording was checked for every type, action, and hazard with three places.
+
+In the in-app browser at 390, 1024, 1250, 1300, and 1440 px: drew a zone with presses, dragged and added corners, saved, split, erased, merged, carved, and used point and radius (503 acres, the same as a true circle). Drafted alerts from a zone, typed over the limit, restored the wording, and logged one as sent; it landed on the zone's card. Other workspaces have no new tabs. Found and fixed: the zone form moved when counts arrived, the OEM header was too wide below 1300 px, the circle had too many corners to grab, and an avoid-the-area alert told people to go to a shelter.
+
+Not checked: pasting into Regroup or sending through IPAWS, loading the map area file in Regroup, real phones, Safari, Firefox.
+
+## Public on forms, and Remove pin, 2026-12-20
+
+Automated: 323 checks: 318 pass, 0 fail, 5 skipped (known wording misses).
+
+In the in-app browser at 1400 px, light and dark: Remove pin cleared the address, also when the lookup answered late; Public appeared only on OEM and Road & Bridge issue forms; a POD was posted as public and undone; a message became a public POD; a drawn zone was posted as public. Test data was restored. Not checked: real phones, Safari, Firefox.
+
+## Key choices before the message, 2026-12-20
+
+Automated: 322 checks: 317 pass, 0 fail, 5 skipped (known wording misses).
+
+In the in-app browser: all 28 reports in every workspace were opened and their order listed; Crash was placed from the DECC map tools; typing with a choice focused went to the message; a status update form, a tutorial step, and the test forms were viewed; the evacuation form was viewed at 375 px dark. Test data was restored. Not checked: real phones, Safari, Firefox, screen readers.
+
+## POD as its own activity type, 2026-12-20
+
+Automated: 321 checks: 316 pass, 0 fail, 5 skipped (known wording misses).
+
+In the in-app browser at 1400 px: a POD was placed from the map with two supplies and nothing typed, its supplies were changed, a POD was added at an open shelter as its own card, and a message was turned into a POD with its original text kept. The POD form was viewed at 375 px. Test data was restored. Not checked: real phones, Safari, Firefox.
+
+## Grouped map tools, POD, and activity rows, 2026-12-20
+
+The boxed cards first built here were replaced with flat rows, checked at 1400 px light and dark and 375 px light.
+
+Automated: 320 checks: 315 pass, 0 fail, 5 skipped (known wording misses).
+
+In the in-app browser: groups opened by mouse at 1400 px, a POD was placed by mouse and posted with nothing typed, a check-in location was posted, every workspace's groups were listed, the changed tutorial steps were followed by their arrows, and groups were opened by press at 375 px dark. The old GIS address opens OEM. Test data was restored.
+
+Not checked: real phones, Safari, Firefox, screen readers. The GIS entries below describe a workspace that has since been removed.
+
+## Public map, GIS workspace, and map symbols, 2026-12-20
+
+Automated: 318 checks: 313 pass, 0 fail, 5 skipped (known wording misses). They cover who has the Public button, turning it on and off, the public map following status, ended and deleted issues, facts left out, looking back, drawn zones, damaged and older saved records, and every workspace's symbols.
+
+In the in-app browser on the fall flood sample: nine issues were turned on as OEM, one off and on again; Road & Bridge had the button on a road and not on an evacuation zone; GIS was switched between Internal and Public, with its pins, search, and legend; symbols were tried as OEM and Call Center; the two tutorial steps were followed by their arrows. 1400 px light and 375 px dark. Test data was restored.
+
+Found and fixed: a closed or sent report left its pin on the map; the phone map search box was squeezed; an issue with no location was said to be on the map.
+
+Not checked: real phones (including press and hold), Safari, Firefox, screen readers.
+
+## Forms, attachments, compact cards, zone and point tools, 2026-12-20
+
+Automated: 309 checks: 304 pass, 0 fail, 5 skipped (known wording misses). Ten new ones cover who can draw a zone and its fields, zones that are not active, redrawing, odd shapes, county zones against drawn ones, damaged outlines, road points, senders on compact cards, sending only when the site answers, and attachment counts.
+
+In headless Chrome with a throwaway profile, a simulated camera and location, and the server stopped: both forms opened, a report with a photo was saved, it was still waiting after the form was closed and reopened, and it sent once when the server returned. In the in-app browser with the server stopped, a waiting report sent by itself after it came back. Two photos enlarged on their card. A point on CR 240 and a four-field zone were made with mouse presses, the zone was made inactive and active again, and tutorial steps 27 (as far as the first press) and 29 were followed by their arrows. Desktop light; phone width (375 px) dark for the feed and zone form. On the fall flood sample at 1400 px, the first 16 cards went from 147 px to 113 px tall on average.
+
+Found and fixed: the zone bar grew after the first press and shifted the map; the zone form hid the outline.
+
+Not checked: real phones, Safari, Firefox, redrawing an outline by mouse, and delivery between devices, which is not possible yet.
+
 ## Delete and restore, 2026-12-19
 
 Automated: 299 checks: 294 pass, 0 fail, 5 skipped (known wording misses). Four new ones cover who can delete, what a deleted issue leaves and keeps, reports with replies, single entries, and Dates before a deletion.

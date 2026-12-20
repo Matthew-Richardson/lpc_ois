@@ -38,6 +38,13 @@ This preview adds a Content Security Policy that blocks external resources. It d
 
 Never clear the user's normal storage to run a test. Use made-up records only, apart from the public flood sample. Changing port or hostname changes the storage origin. Preserve legacy storage keys and values in compatibility fixtures.
 
+## Who has a request
+
+1. Call Center asks Road & Bridge for help. As OEM or Road & Bridge, press Accept: your card says In progress: you.
+2. Switch to Call Center: the card, its change line, and the pin say In progress: Ben R. (OEM) (or whoever accepted). Complete it: Completed by, with the name.
+3. Radio Room posts a message asking for an evacuation zone with a place. As OEM, press Create evacuation zone on it: the Zone page opens near it with Linked to. Draw and save: the message is on the zone's card.
+4. Open `#oem/2`: the picker shows OEM (admin): Ben R. Older entries show the new names, and their saved records are unchanged.
+
 ## Recommended next automation step
 
 Add an unattended Playwright suite when browser CI is the next authorized task. Keep the same scenarios and run Chromium first, using a dedicated preview port, isolated contexts, pinned local Leaflet test assets, and mocked tiles/geocoding. Playwright's [webServer option](https://playwright.dev/docs/test-webserver) can launch the existing preview; its [best practices](https://playwright.dev/docs/best-practices) recommend isolated tests of user-visible behavior. Avoid fragile basemap pixel snapshots and arbitrary sleeps.
@@ -46,7 +53,7 @@ Model tests, browser checks, and live external-service smoke checks should remai
 
 For exports and the Address Book: open each ICS form from Export and from an entry's View record, type in a box, and print to PDF; download each CSV and confirm it holds no caller names or numbers; import the same contact file twice; add a contact as Viewer.
 
-For places: start a shelter at a place that is already open and use the suggestion; add and end services, then Undo; set it to Full with another service still on; log a problem at the same spot and confirm the map shows one numbered pin.
+For places: start a shelter at a place that is already open and use the suggestion; change what the place is, then Undo; start a POD from its tab and from the map, pick supplies, add and end supplies, then Undo; turn a message into a POD; put a POD at an open shelter and confirm both cards stay separate; set it to Full with another service still on; log a problem at the same spot and confirm the map shows one numbered pin.
 
 ## Watertower replay
 
@@ -59,11 +66,11 @@ Test forms: open each link in the yellow band, send with the fewest choices, and
 
 ## Offline forms
 
-Use Chrome with a disposable profile. Restart `scripts/preview.py` if it was started before `sw.js` existed. Open Road crew report and wait for "Works without signal on this device." Stop the server and turn on Offline in the browser's developer tools. Reload: the form opens. Send a report: it says "Saved, not sent yet", and reloading still shows it waiting. Start the server and turn Offline off: it sends once. `#oem` must not open while the server is stopped.
+Use Chrome with a disposable profile. Restart `scripts/preview.py` if it was started before `sw.js` existed. Open Road crew report and wait for "This form also opens and works without signal." Stop the server and turn on Offline in the browser's developer tools. Reload: the form opens. Send a report: it says "Saved on this device. Not sent yet", and reloading still shows it waiting. Start the server and turn Offline off: it sends once. `#oem` must not open while the server is stopped.
 
 ## Road stretches and approval without a location
 
-1. As Road & Bridge and as OEM: Mark road, Closed stretch, press two points on CR 203. The line follows the road, and its road issue comes to the front with the road name and status filled in, with no request made. Undo removes both. Other workspaces see lines but have no Mark road button.
+1. As Road & Bridge and as OEM: Mark road, Closed under Stretch, press two points on CR 203. The line follows the road, and its road issue comes to the front with the road name and status filled in, with no request made. Undo removes both. Other workspaces see lines but have no Mark road button.
 2. Mark a second stretch on the same road. It is its own issue (#2). Group with another road issue: the same road is listed first. Both lines and all entries are then on one card, counts drop by one, and Undo brings both back. Dates set before the grouping shows both.
 3. On a road issue, Map location, Mark road stretch. Change the issue's status: the line changes color, and leaves when the road opens.
 4. Send a crew report with only a typed place. Approve asks for the spot; Cancel leaves it waiting; Approve without a location opens the issue as Not on map.
@@ -101,3 +108,61 @@ Use Chrome with a disposable profile. Restart `scripts/preview.py` if it was sta
 7. Start as Viewer. Posting steps use another workspace, named beside Practice records. Exit returns to Viewer.
 8. In Who can do what, press each workspace and compare the list with what the page below offers.
 9. Repeat at 375 px and in dark mode. The test forms do not show Tutorial.
+
+## Drawn zones, road points, attachments, and the form status box
+
+1. As OEM: Activity has no Evacuation zone tab, Evac zone map tool, or Redraw zone outline. A message that calls for a zone offers Create evacuation zone, which opens the Zone page; Track as issue shows Draw it on the Zone page.
+2. Save a zone on the Zone page as Public and one as Not public: both are on the internal map, and only the first is in Public view.
+3. A zone's pin and name sit inside its outline at every zoom.
+4. Mark road, Closed under Point, press a road: one issue with the road name and no line.
+5. Send a crew report with two photos. They show on the card, the map popup, and Activity history, and enlarge when pressed.
+6. On the form: Test: try it without signal, send, then Turn signal back on. The page changes to Sent by itself. Repeat by stopping the server: it sends within about 20 seconds of the server returning.
+
+## Public map and map symbols
+
+1. As OEM: press any active issue's card, then Public: off. It turns teal, says Public: on, and has Undo. The card gets a Public tag, its pin a globe, and On public map counts it. A message has no Public button.
+2. As Road & Bridge: the button is on road issues only. Other workspaces do not have it.
+3. Change the status of a public road: the public map shows the new status. Reopen or delete it: it leaves.
+4. Press Public view: a public pin shows no description, contact, or caller.
+5. In each workspace: open every report. Key choices, location, and Urgent are above the message, and Submit is last. With a choice focused, type a letter: it goes to the message. Then rest the mouse on the tool strip (names show), then on each group (it opens, and closes when the mouse leaves). Choose each tool, then press the map: the right report opens with type and place filled in. Choose a tool twice, Esc, and Select: each puts it away. Place a POD and a Check-in location: each has its own name and picture. On a phone, names always show and a press opens a group.
+6. With Select on, press an empty spot: a ring marks it and the map tool strip opens in place with its group names, At this spot with a close ×, and New activity here on top. Sites, then Shelter, opens its report with the pin there; Closed (stretch) starts at that spot; Measure takes it as the first point. The ×, Esc, or Select closes the strip. 7. Accept a request, assign or reassign one, Track as issue, Edit details, change a location, log an update, add a contact: each message offers Undo, which puts it back; after another change, Undo says something has changed. With a report open, press the map: the pin moves. The red × inside the Location box (Remove pin) clears the pin and the address. Press the map to close a popup: nothing new opens. Close a report that has a pin: the pin goes away.
+
+## Zone page and LPCAlert
+
+1. Only OEM sees Zone, LPCAlert, and Regroup. Regroup opens in a new tab.
+2. Zone: draw a polygon, move a corner, add one from a small dot, Undo, Redo, then Save zone. It shows in Activity, and Undo takes it back.
+3. Point + radius: choose a distance, press the map, and compare the acres with a circle of that size.
+4. Split with line, Erase area, Merge zones, and Carve new zone: the total acres add up, and each zone's Activity history says what happened.
+5. From a zone's card: Map location, Edit in Zone; View record, Write public alert.
+6. LPCAlert: both boxes start empty. Press a zone: its streets are listed by side. Type, then press a street: it goes in at the cursor, and Ctrl+Z or Command+Z takes it out. Press an empty spot on the map: the nearest streets are listed and the words stay.
+7. Switch to IPAWS and back, and reload: the words stay. Copy: the LPCAlerts prefix is counted but not copied. A curly quote or long dash shows a note.
+8. Log as sent adds one OEM log entry to the zone, with Undo.
+9. A shared pin with an urgent or public record: hover or press it, and that row shows Urgent or Public. Public view: a teal globe when off, solid with a check when on.
+
+### Zone checks, numbers, and alert sent
+
+1. Zone page: draw a polygon and double-click the last corner: the outline closes.
+2. Save zone shows Check before saving. Back returns to the form with nothing saved; Save saves.
+3. Split a zone: the check names both parts with the next unused numbers (for example MEA-1 and MEA-2); split one again and both parts get new numbers..
+4. Change only the status: the check lists the status change and renames nothing.
+5. Mark alert sent on a zone card (Update) or on the Zone page: the card and zone row say Alert sent with the time; Undo removes it. Before that, an active zone card says No alert sent (amber unless Planning).
+
+### Open and last 24 hours
+
+1. Press Open and last 24 hours: the feed title says the same, and the button is solid with an ×. Older routine reports leave; active issues, open requests, crew reports to review, and anything from the last day stay.
+2. Choose a range in Dates: it turns off and hides. Clear Dates: it is back. Show all activity also turns it off.
+3. The counts are on their own rows; Dates, Open and last 24 hours, Export, and the department log button are on one row below a thin line, with the log button at the right. Check at 1440 px and 375 px in every workspace that posts, and in Viewer (no log button).
+
+### Blank test incident
+
+1. Press + New: no activity, empty map, sample Address Book. Post an entry, press + New again: blank, with Bring back the last one, which returns that entry. Current · Fall flood is unchanged.
+
+### Critical page
+
+1. Every workspace has Critical; only OEM sees Import a layer.
+2. Six group rows, each On, Off, or n of n. Layers opens one group's layers and closes the others. Turn on Water wells or Gas wells: they say zoom in until zoomed in, then load for the part in view.
+2a. Press a zone in Activity on this map: Near lists what is inside the outline. Press a road closure's pin: Near lists what is within ½ mile with the closest names and distances, and a dashed ring; ¼ and 1 mile change it. Pressing a result line fits the map to it; × closes it.
+3. Hover and press an infrastructure dot: its name and facts. Press an activity pin: the popup offers Show in Activity, which opens the card in front.
+4. Show activity off hides the records; pressing a row in the list turns it back on and finds that record.
+5. As OEM, import a small GeoJSON and a CSV with latitude and longitude: each shows with a count and a remove ×; Undo works for import and remove. A file in another coordinate system is refused with a reason.
+6. Repeat at 375 px (map first, then the list) and in light mode.
