@@ -62,11 +62,11 @@ For places: start a shelter at a place that is already open and use the suggesti
 3. In Radio Room, locate the overnight request with hay and feed. Accept it. Use Report progress or result for a partial delivery, then a final result. Check OEM sees both states. In a fresh profile, accept and complete in the same minute without a result and verify the explicit note.
 4. With Leaflet, check road and field report symbols at zoom 10, 12, 14 and 16, then zoom out. Open a numbered marker on a narrow map. Scroll to the last option and open it. Confirm the popup stays inside the map and viewport. Confirm a closed road or fire leads any shared pin, the amber ring shows when a field report is inside, and evacuation labels stay near their zones. Rest the mouse on a numbered pin: the list appears, stays while the mouse is on it, and closes after leaving.
 
-Test forms: open each link in the yellow band, send with the fewest choices, and confirm the message reaches OEM and the crew report waits under Field reports to review. On a phone, use the camera and allow location; then refuse location and place the pin by hand. Approve one, undo it, and reject one.
+Test forms: open each link in the yellow band, send with the fewest choices, and confirm the message reaches OEM and the crew report waits under Field reports to review. On a phone, use the camera and allow location; then refuse location and type the place. Approve one, undo it, and reject one.
 
 ## Offline forms
 
-Use Chrome with a disposable profile. Restart `scripts/preview.py` if it was started before `sw.js` existed. Open Road crew report and wait for "This form also opens and works without signal." Stop the server and turn on Offline in the browser's developer tools. Reload: the form opens. Send a report: it says "Saved on this device. Not sent yet", and reloading still shows it waiting. Start the server and turn Offline off: it sends once. `#oem` must not open while the server is stopped.
+Use Chrome with a disposable profile. Restart `scripts/preview.py` if it was started before `sw.js` existed. Open Road crew report and wait for "Works without signal too." Stop the server and turn on Offline in the browser's developer tools. Reload: the form opens. Send a report: it says "Saved on this device. Not sent yet", and reloading still shows it waiting. Start the server and turn Offline off: it sends once. `#oem` must not open while the server is stopped.
 
 ## Road stretches and approval without a location
 
@@ -189,7 +189,8 @@ Press a pin, a shared pin, an evacuation zone, a marked road's end pin, a live c
 
 ### Photos that carry their report
 
-1. On Android or a computer, open Road crew report, choose a type, and take a photo: a copy saves to the device. Send, then Save again with the full report. Open the file's info in a photo app: place, time, and description are there.
+1. On Android or a computer, open Road crew report. Take a photo, press Next, choose a type, press Next, then Send report: the backup goes to the device's downloads. Open the file's info in a photo app: place, time, and description are there. Repeat with no photo: the backup is a text file. On an iPhone, press Save backup to this device, then Save Image.
+1. Close the page halfway through Info and open it again: photos and answers are back on the same step. Start over clears them. Refuse location: photos still work, and Send asks for a location; typing where you are is enough.
 2. On an iPhone, Save photos to this phone opens the share sheet; Save Image puts them in Photos. Cancel leaves the button. Needs a real iPhone and HTTPS.
 3. Email a saved photo and, as Road & Bridge on another device, press Issue, Add photos: type, place, cause, lanes, urgent, and description fill in, only where blank. On an existing road issue use Update, Add photos.
 4. Add the same photo again: it says Already in the records and is not added. A photo with nothing inside still adds, with the issue's place marked as placed on the map.

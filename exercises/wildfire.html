@@ -67,7 +67,7 @@ form{display:grid;gap:12px}
 .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .actions .check{display:flex;gap:7px;align-items:center;margin-right:auto}
 .check input{width:18px;height:18px}
-.signal{max-width:680px;margin:0 auto 10px;padding:10px 14px;border:2px solid #3a9a52;border-radius:8px;background:var(--card);font-size:14px;display:grid;gap:4px}.signal:empty{display:none}.signal:is(.off,.wait){border-color:#b7791f}.signal strong{font-size:16px}.signal ul{margin:2px 0;padding-left:20px}.signal button{font-size:13px;padding:5px 10px}
+.signal{width:100%;max-width:680px;margin:0 auto 10px;padding:10px 14px;border:2px solid #3a9a52;border-radius:8px;background:var(--card);font-size:14px;display:grid;gap:4px}.signal:empty{display:none}.signal:is(.off,.wait){border-color:#b7791f}.signal strong{font-size:16px}.signal ul{margin:2px 0;padding-left:20px}.signal button{font-size:13px;padding:5px 10px}
 .feedback{font-size:14px;color:#2b6246}
 .feedback.error{color:var(--urgent);font-weight:600}
 .feedback:empty{display:none}
@@ -366,7 +366,13 @@ main.alerts{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-ar
 .shotlist{display:grid;gap:6px}.shotlist:empty,.picked p:empty{display:none}.shotlist>div{display:grid;grid-template-columns:72px 1fr auto;gap:8px;align-items:center}.shotlist :is(img,video){width:72px;height:54px;object-fit:cover;border-radius:6px;background:#000}.keepbox{display:grid;gap:8px;justify-items:start;margin-top:14px}[data-keep]:empty{display:none}
 .sign.here .face{outline:3px solid var(--link);outline-offset:3px;border-radius:9px}
 .camera{display:grid;gap:8px;margin-top:8px}.camera video{width:100%;max-height:60vh;background:#000;border-radius:8px}.camera .wait{font-weight:600}
-.public header{display:flex;justify-content:center}.public header :is(nav,.right){display:none}#publicform{padding:18px;max-width:680px;margin:auto}#publicform form{display:grid;gap:14px;margin-top:14px}#publicform p+p{margin-top:6px}#publicform [data-pick]{display:none}#publicform .media{padding:8px 0 0}#publicform .media :is(img,video){width:150px;height:112px}#publicform .media small{display:block;margin:3px 0}.formmap{height:260px;border:1px solid var(--edge);border-radius:8px;z-index:0}
+.public header{display:flex;justify-content:center}.public header :is(nav,.right){display:none}#publicform{padding:18px;max-width:680px;margin:auto}#publicform form{display:grid;gap:14px;margin-top:14px}#publicform p+p{margin-top:6px}#publicform [data-pick]{display:none}#publicform .media{padding:8px 0 0}#publicform .media :is(img,video){width:150px;height:112px}#publicform .media small{display:block;margin:3px 0}.crew{font-size:17px}.crew h1{font-size:18px;margin:0 0 10px}.crew h2{font-size:24px;margin:0;outline:0}.crew h3{font-size:17px;margin:0}.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0;padding:0}.steps button{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:16px;color:var(--ink)}.steps b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--soft);font-size:14px}.steps [aria-current]{background:var(--accent);border-color:var(--accent);color:white}.steps [aria-current] b{background:white;color:#0b4da2}
+.crew [data-step]{display:grid;gap:16px}.crew [data-step][hidden]{display:none}.huge{min-height:56px;width:100%;font-size:18px;display:flex;align-items:center;justify-content:center;gap:8px}.huge .ic{width:24px;height:24px;margin:0;color:inherit}.crew [data-camera]{min-height:84px;font-size:21px}.crew .note:not(:empty),.picked-up{padding:10px 12px;border:2px solid #b7791f;border-radius:8px;font-weight:600}.picked-up{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.picked-up[hidden]{display:none}.crew .note:empty{display:none}
+.crew .chips legend,.crew .field{font-size:16px;color:var(--ink);font-weight:600}.crew .chips span,.crew .toggle span{min-height:48px;display:flex;align-items:center;gap:8px;padding:8px 18px;font-size:17px;border-radius:24px}.crew .chips:has([name=type]){display:grid;grid-template-columns:1fr 1fr}.crew [name=type]+span{min-height:76px;border-radius:10px;border-width:2px;font-weight:600;padding:8px 12px}.crew .chips span .ic{width:26px;height:26px;margin:0;color:inherit;flex:none}.crew .field :is(input,textarea){font-size:18px;min-height:50px;font-weight:400}.crew .place .actions button{min-height:48px;font-size:16px;flex:1}.crew .place [data-me]{order:-1;flex:1 0 100%}.crew .media:empty{display:none}.crew .media button{min-height:44px;width:100%}
+.stepbar{position:sticky;bottom:0;display:flex;gap:10px;margin:0 -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);border-radius:0 0 8px 8px;z-index:500}.stepbar button{min-height:58px;font-size:20px;flex:1}.stepbar [data-back]{flex:0 0 30%}.stepbar [hidden]{display:none}.crew [data-review]{display:grid;gap:12px}.crew .part{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:8px}.crew .part button{min-height:44px}.crew dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}.crew dt{color:var(--muted)}.crew dd{margin:0;font-weight:600;overflow-wrap:anywhere}.crew .shots:empty{display:none}
+.signal.ok:has(+.crew){grid-template-columns:auto 1fr;align-items:center;column-gap:10px}.signal.ok:has(+.crew) .actions{grid-column:1/-1}.signal.ok:has(+.crew) button{font-weight:400;border-color:transparent;background:none;text-decoration:underline;padding:0}.keepbox{display:grid;gap:12px;margin:16px 0 12px;padding-top:14px;border-top:1px solid var(--line)}#publicform h1:focus{outline:0}.mine{width:100%;max-width:680px;margin:12px auto;padding:12px 18px}.mine h2{font-size:17px;margin:0}.mine ul{list-style:none;margin:6px 0 0;padding:0}.mine li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}.mine li span{flex:1 1 180px;overflow-wrap:anywhere}.mine li b{color:var(--ink);padding:2px 9px;border:2px solid #3a9a52;border-radius:12px;font-size:13px}.mine li b.wait{border-color:#b7791f}
+.public .camera:not([hidden]){position:fixed;inset:0;z-index:2000;margin:0;display:flex;flex-direction:column;gap:8px;padding:10px 12px calc(14px + env(safe-area-inset-bottom));background:#0c1116;color:white}.public .camera video{flex:1;min-height:0;max-height:none;object-fit:contain}.public .camera .muted{color:#dbe3ea;min-height:22px}.public .camera .actions{flex-wrap:nowrap}.public .camera button{min-height:60px;flex:1;padding:6px;background:#26313b;border-color:#8a98a5;color:white;white-space:normal;line-height:1.15}.public .camera button.primary{background:var(--accent)}.public .camera [data-shot]{flex:2;font-size:20px}
+
 @media print{#tests,#tour,#spot,#point{display:none}}
 @media print{:root,:root[data-theme=dark]{color-scheme:light;--page:white;--card:white;--soft:#eee;--line:#777;--edge:#222;--ink:black;--muted:#333;--urgent:black;--warm:white}body{background:white;color:black}#report .ics h1{font-size:13pt}#report .ics :is(th,td){border:1px solid #777;padding:2pt 4pt;font-size:9pt}#report .ics table{display:table}#report .bk{grid-column:span var(--span);font-size:9.5pt}#report .ics .hint{font-size:8pt}body>*:not(#report){display:none!important}#report{display:block;font-size:11pt;color:black}#report h1{font-size:17pt;margin:0 0 4pt}#report h2{font-size:12.5pt;margin:14pt 0 4pt;break-after:avoid}#report p{margin:2pt 0}#report table{width:100%;border-collapse:collapse}#report th,#report td{text-align:left;vertical-align:top;border-bottom:1px solid #999;padding:3pt 8pt 3pt 0}#report tr{break-inside:avoid}}/* OEM has more pages, so on narrower screens they get a row of their own. */
 @media(max-width:1430px){header:has(#external:not([hidden])) nav{grid-column:1/-1;grid-row:2;justify-content:center;flex-wrap:wrap}header:has(#external:not([hidden])){row-gap:5px}header:has(#external:not([hidden])) .brand{grid-row:1;grid-column:2}header:has(#external:not([hidden])) .right{grid-row:1;grid-column:3}}
@@ -692,7 +698,7 @@ async function geocode(q,magicKey='',ms=8000){
 async function suggest(q){const data=await askGeocoder('suggest',{text:q,searchExtent:countyExtent,countryCode:'USA',maxSuggestions:'5'},5000);return (data.suggestions||[]).filter(s=>!s.isCollection)}
 async function addressAt(lat,lon){try{const data=await askGeocoder('reverseGeocode',{location:lon+','+lat,outSR:'4326'},5000);const x=data.address||{},vague=/^(Postal|Locality)/.test(x.Addr_type||''),parts=[vague?'':x.ShortLabel,x.City].filter(Boolean);return parts.length?'Near '+parts.join(', '):''}catch{return ''}}
 const coordText=(lat,lon)=>lat.toFixed(5)+', '+lon.toFixed(5);
-const lookupDown='Address lookup is unavailable. Pick it on the map, or send the location as text.';
+const lookupDown=publicForm?'Address lookup needs signal. What you typed is still sent.':'Address lookup is unavailable. Pick it on the map, or send the location as text.',noMatch=publicForm?'No match. What you typed is still sent.':'No match. Pick it on the map instead.';
 const metersTo=(f,lat,lon)=>Math.hypot((f.lat-lat)*111000,(f.lon-lon)*111000*Math.cos(lat*Math.PI/180));
 // Everything open within about 400 m, closest first. One place can have several issues.
 const nearIssues=(lat,lon)=>db.features.filter(f=>f.active&&located(f)&&metersTo(f,lat,lon)<400).sort((a,b)=>metersTo(a,lat,lon)-metersTo(b,lat,lon));
@@ -719,7 +725,7 @@ function wirePlace(form){
   // Remove pin sits in the Location row whenever there is a pin or an address.
   clears();
   if(!has()&&nopin.value)note.append('No pin. This is a general location. A pin can be added at any time.');
-  if(has())note.append(form.approx?'This pin marks the road, not the exact spot. Drag it there.':entry&&state.map?'Pinned. Drag the pin, or press the map, to move it.':'Pinned on the map.');
+  if(has())note.append(publicForm?form.approx?'This is the road, not the exact spot.':'Location saved.':form.approx?'This pin marks the road, not the exact spot. Drag it there.':entry&&state.map?'Pinned. Drag the pin, or press the map, to move it.':'Pinned on the map.');
   if(!link)return;const tied=feature(link.value),close=!tied&&has()?nearIssues(Number(lat.value),Number(lon.value)).slice(0,4):[];
   if(tied)near.append('Linked to: '+nameOf(tied)+' ',textButton('Undo',()=>{link.value='';form.showPoint();changed()}));
   else if(close.length){const box=document.createElement('div');box.className='choices';box.append(...close.map(f=>issueChoice(f,()=>{link.value=f.id;form.showPoint();changed()},{lat:Number(lat.value),lon:Number(lon.value)})));near.append(close.length>1?close.length+' open issues here. Link to one if this is about it (optional):':'Open issue here. Link to it if this is about it (optional):',box)}
@@ -736,18 +742,18 @@ function wirePlace(form){
  const known=q=>publicForm?[]:db.features.filter(f=>f.active&&located(f)&&hasWords(nameOf(f)+' '+f.location,q)).slice(0,3).map(f=>({address:f.location,lat:f.lat,lon:f.lon,label:nameOf(f)}));
  const list=(items,empty)=>{matches.replaceChildren(...items.map(c=>action((c.label||c.address)+(c.approx?' (whole road)':''),async()=>{
   if(located(c))return choose(c);matches.textContent='Finding it…';const mine=++turn;
-  try{const found=await geocode(c.text,c.magicKey);if(mine!==turn)return;found.length?choose(found[0]):matches.textContent='No match. Pick it on the map instead.'}catch{if(mine===turn)matches.textContent=lookupDown}})));if(!items.length)matches.textContent=empty};
+  try{const found=await geocode(c.text,c.magicKey);if(mine!==turn)return;found.length?choose(found[0]):matches.textContent=noMatch}catch{if(mine===turn)matches.textContent=lookupDown}})));if(!items.length)matches.textContent=empty};
  form.find=async(ms=8000)=>{
   clearTimeout(timer);const q=location.value.trim(),typed=readPlace({location:q});if(!q){matches.textContent='Enter an address, road, or place first.';return []}
   if(typed.lat!==null){located(typed)?(setPoint(typed.lat,typed.lon),entry&&state.map&&state.map.setView([typed.lat,typed.lon],15)):matches.textContent='Those coordinates are not valid.';return []}
   const mine=++turn,local=known(q);matches.textContent='Looking up…';
-  try{const found=[...local,...await geocode(q,'',ms)];if(mine!==turn||!form.isConnected)return [];if(found.length===1&&!found[0].label){choose(found[0]);return []}list(found,'No match. Pick it on the map instead.');return found}
+  try{const found=[...local,...await geocode(q,'',ms)];if(mine!==turn||!form.isConnected)return [];if(found.length===1&&!found[0].label){choose(found[0]);return []}list(found,noMatch);return found}
   catch{if(mine===turn&&form.isConnected){list(local,lookupDown)}return local}
  };
  location.addEventListener('input',()=>{clearTimeout(timer);turn++;matches.replaceChildren();const q=location.value.trim();if(q.length<3||/^[-\d.,\s]+$/.test(q))return;timer=setTimeout(async()=>{const mine=++turn,local=known(q);let more=[];try{more=(await suggest(q)).map(s=>({address:shortAddress(s.text),text:s.text,magicKey:s.magicKey}))}catch{}if(mine===turn&&form.isConnected&&(local.length||more.length))list([...local,...more].slice(0,5),'')},350)});
  location.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();form.find()}});
  part('find').onclick=()=>form.find();
- part('me').onclick=()=>{if(!navigator.geolocation){matches.textContent='This device cannot share its location.';return}matches.textContent='Getting your location…';const mine=++turn;navigator.geolocation.getCurrentPosition(p=>{if(mine!==turn||!form.isConnected)return;form.placeAt(p.coords.latitude,p.coords.longitude);if(entry&&state.map)state.map.setView([p.coords.latitude,p.coords.longitude],16)},()=>{if(mine===turn)matches.textContent='Location is turned off or unavailable. Allow it in the browser, or pick on the map.'},{enableHighAccuracy:true,timeout:10000})};
+ part('me').onclick=()=>{if(!navigator.geolocation){matches.textContent='This device cannot share its location.';return}matches.textContent='Getting your location…';const mine=++turn;navigator.geolocation.getCurrentPosition(p=>{if(mine!==turn||!form.isConnected)return;form.placeAt(p.coords.latitude,p.coords.longitude);if(publicForm&&p.coords.accuracy>150)matches.textContent='Only within '+reach(p.coords.accuracy)+'. Try again in the open for a closer fix.';if(entry&&state.map)state.map.setView([p.coords.latitude,p.coords.longitude],16)},()=>{if(mine===turn)matches.textContent=publicForm?'Your location was not found. Allow location for this site, or type where you are.':'Location is turned off or unavailable. Allow it in the browser, or pick on the map.'},{enableHighAccuracy:true,timeout:publicForm?30000:10000})};
  part('pick').onclick=()=>{
   if(!state.map){matches.textContent='Map unavailable. Type an address, or coordinates like 37.28, -107.88.';return}
   startPick((y,x)=>{if(!form.isConnected)return;y==null?form.showPoint():form.placeAt(y,x);form.scrollIntoView({block:'nearest'});form.elements.location.focus({preventScroll:true})
@@ -4281,13 +4287,6 @@ async function geotag(blob,x,details=null){
 // A web page cannot write to a phone's photo library by itself. Android and computers take a download without asking; an iPhone needs one press on its share sheet.
 const needsPress=()=>{const n=globalThis.navigator||{};return /iP(hone|ad|od)/.test(n.userAgent||'')||/Mac/.test(n.platform||'')&&n.maxTouchPoints>1};
 const photoName=(x,d)=>[crewTypes.find(c=>c.value===d.type)?.label||'Road photo',d.location,x.added.slice(0,16).replace('T',' ').replace(':',''),x.id.slice(-4)].filter(Boolean).map(t=>t.replace(/[^\w-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50)).filter(Boolean).join('_')+'.jpg';
-// Gives this device its own copy of each photo, with everything entered so far inside it.
-async function savePhotos(list,d){
- const files=[];for(const x of list)files.push(new File([await geotag(x.blob,x,d)],photoName(x,d),{type:'image/jpeg',lastModified:+new Date(x.added)}));
- if(needsPress()&&navigator.canShare?.({files})){try{await navigator.share({files})}catch{return false}}
- else for(const f of files){saveFile(f.name,f,f.type);if(files.length>1)await new Promise(ok=>setTimeout(ok,400))}
- for(const x of list)x.saved=JSON.stringify(d);return true
-}
 const usedMedia=mid=>db.activities.find(a=>a.media?.some(m=>m.id===mid));
 // Only these facts about a file go in the record; the file itself is kept apart.
 const mediaRow=x=>Object.fromEntries(['id','kind','added','lat','lon','by','accuracy','sender'].filter(k=>x[k]!==undefined&&x[k]!=='').map(k=>[k,x[k]]));
@@ -4306,7 +4305,7 @@ async function readMedia(file){
  }
  return x
 }
-const reach=m=>m*3.281<1000?Math.max(10,Math.round(m*3.281/10)*10)+' ft':(m/1609).toFixed(1)+' mi',howPlaced=x=>x.by==='pin'?'placed on the map':x.by==='photo'?'from the photo':x.accuracy?'within '+reach(x.accuracy):'';
+const reach=m=>m*3.281<1000?Math.max(10,Math.round(m*3.281/10)*10)+' ft':(m/1609).toFixed(1)+' mi',howPlaced=x=>x.by==='pin'?'from the report’s location':x.by==='photo'?'from the photo':x.accuracy?'within '+reach(x.accuracy):'';
 // Photos sent another way, such as by email, are added to a road issue here. What is inside each file is read and shown before anything is saved.
 const photoPick='<input type="file" accept="image/*,video/*" multiple data-photofile hidden>',photoStrip='<div class="picked"><div class="shotlist" data-photos></div><p class="muted" data-photonote role="status"></p></div>';
 const shotLine=x=>[x.kind==='photo'&&x.details?detailsText(x.details):'',when(x.added),x.sender,located(x)?coordText(x.lat,x.lon)+(howPlaced(x)?', '+howPlaced(x):''):'No location in the file'].filter(Boolean).join(' · ');
@@ -4342,29 +4341,31 @@ function photosPanel(el,c,p){
   if(state.panel!==p)return;const n=makeActivity(db,{description:text||[mediaCount(media)+' added',...facts].join('. '),type:'Update',link:f.id,media});ready();
   if(!n)return say(note,'These could not be added.',true);if(finishPanel(p,n,note)){clear();undoToast(mediaCount(media)+' added.',state.undoFrom)}}
 }
-// The form's own camera. It finds this device first and will not take a picture without a place, so phone settings cannot leave the location out.
+// The form's own camera. It finds this device itself, so phone photo settings cannot leave the location out.
+// Photos can be taken while it is still looking: each gets the place once it is found, within two minutes. Otherwise the report's location is used, and no photo is sent without a place or words saying where.
 const videoSeconds=60;
-function openCamera(box,{pin,add,room,failed}){
+function openCamera(box,{pin,add,room,failed,found}){
  box.hidden=false;box.innerHTML='<video playsinline muted autoplay></video><p data-spot role="status"></p><div class="actions"><button type="button" class="primary" data-shot disabled>Take photo</button><button type="button" data-rec disabled>Record video</button><button type="button" data-done>Done</button></div><p class="muted" data-said role="status"></p>';
- const q=x=>box.querySelector('[data-'+x+']'),view=box.querySelector('video'),said=t=>{const el=q('said');if(el)el.textContent=t};let spot=null,denied=false,stream=null,rec=null,watch=null,tick=0,open=true;
+ const q=x=>box.querySelector('[data-'+x+']'),view=box.querySelector('video'),said=t=>{const el=q('said');if(el)el.textContent=t};let spot=null,denied=false,stream=null,rec=null,watch=null,tick=0,open=true,early=[];
  const place=()=>{const v=pin();return spot||(located(v)?{lat:v.lat,lon:v.lon,by:'pin'}:null)};
- const draw=()=>{if(!open)return;const at=place(),busy=rec?.state==='recording',ready=!!stream&&!!at&&room();q('shot').disabled=!ready||busy;q('rec').disabled=!busy&&!ready;if(!busy)q('rec').textContent='Record video';
-  q('spot').textContent=spot?'Location on, within '+reach(spot.accuracy)+(spot.accuracy>150?'. Step into the open for a closer fix, or check the pin below.':'.'):at?'Using the pin you set on the map.':denied?'Location is off for this site. Allow it in your browser settings, then open the camera again. Or set the pin below to use that place.':'Finding your location. The camera is ready once it is found…';q('spot').className=at?'ok':'wait'};
+ const draw=()=>{if(!open)return;const at=place(),busy=rec?.state==='recording',ready=!!stream&&room();q('shot').disabled=!ready||busy;q('rec').disabled=!busy&&!ready;if(!busy)q('rec').textContent='Record video';
+  q('spot').textContent=spot?'Location on, within '+reach(spot.accuracy)+(spot.accuracy>150?'. Step into the open for a closer fix.':'.'):at?'Using the location on the Info step.':denied?'Location is off. Take your photos, then add where you are on the next step.':'Finding your location. You can take photos now.';q('spot').className=at?'ok':'wait'};
  const close=()=>{if(!open)return;open=false;if(rec?.state==='recording')rec.stop();stream?.getTracks().forEach(t=>t.stop());if(watch!==null)navigator.geolocation.clearWatch(watch);clearInterval(tick);removeEventListener('pagehide',close);box.replaceChildren();box.hidden=true};
  addEventListener('pagehide',close);q('done').onclick=close;
- if(navigator.geolocation)watch=navigator.geolocation.watchPosition(p=>{spot={lat:p.coords.latitude,lon:p.coords.longitude,accuracy:Math.round(p.coords.accuracy||0),by:'device'};draw()},e=>{if(e.code===1){denied=true;spot=null}draw()},{enableHighAccuracy:true,maximumAge:5000,timeout:30000});else denied=true;
- const media=navigator.mediaDevices;(media?.getUserMedia?media.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}}):Promise.reject()).then(x=>{if(!open)return x.getTracks().forEach(t=>t.stop());stream=x;view.srcObject=x;view.play?.().catch(()=>{});x.getVideoTracks()[0].onended=()=>{if(open){close();failed('The camera was turned off. Open it again to continue.')}};draw()}).catch(()=>{if(open){close();failed('The camera could not be opened. Allow camera access for this site, or use Add from device and set the place on the map.')}});
+ if(navigator.geolocation)watch=navigator.geolocation.watchPosition(p=>{spot={lat:p.coords.latitude,lon:p.coords.longitude,accuracy:Math.round(p.coords.accuracy||0),by:'device'};for(const [x,at] of early.splice(0))if(Date.now()-at<120000&&!located(x)){Object.assign(x,spot);found?.(x)}draw()},e=>{if(e.code===1){denied=true;spot=null}draw()},{enableHighAccuracy:true,maximumAge:5000,timeout:30000});else denied=true;
+ const media=navigator.mediaDevices;(media?.getUserMedia?media.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}}):Promise.reject()).then(x=>{if(!open)return x.getTracks().forEach(t=>t.stop());stream=x;view.srcObject=x;view.play?.().catch(()=>{});x.getVideoTracks()[0].onended=()=>{if(open){close();failed('The camera was turned off. Open it again to continue.')}};draw()}).catch(()=>{if(open){close();failed('The camera could not be opened. Allow camera access for this site, or press Choose from this device.')}});
+ const put=x=>{if(!located(x)){if(spot)Object.assign(x,spot);else early.push([x,Date.now()])}said(add(x)||'Added.')};
  q('shot').onclick=async()=>{
-  const at=place();if(!at||!view.videoWidth)return;const k=Math.min(1,1600/Math.max(view.videoWidth,view.videoHeight)),c=document.createElement('canvas');c.width=Math.round(view.videoWidth*k);c.height=Math.round(view.videoHeight*k);c.getContext('2d').drawImage(view,0,0,c.width,c.height);
-  const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85));if(blob&&room()){said(add({id:'MEDIA-'+id(),added:now(),kind:'photo',blob,shot:true,...at})||'Photo added.')}draw()};
+  const at=place();if(!view.videoWidth)return;const k=Math.min(1,1600/Math.max(view.videoWidth,view.videoHeight)),c=document.createElement('canvas');c.width=Math.round(view.videoWidth*k);c.height=Math.round(view.videoHeight*k);c.getContext('2d').drawImage(view,0,0,c.width,c.height);
+  const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85));if(blob&&room())put({id:'MEDIA-'+id(),added:now(),kind:'photo',blob,...at});draw()};
  q('rec').onclick=async()=>{
-  if(rec?.state==='recording')return rec.stop();const at=place();if(!at||!stream)return;if(!globalThis.MediaRecorder)return said('This browser cannot record video here. Use Add from device.');q('rec').disabled=true;
+  if(rec?.state==='recording')return rec.stop();const at=place();if(!stream)return;if(!globalThis.MediaRecorder)return said('This browser cannot record video here. Close the camera and choose one from this device.');q('rec').disabled=true;
   // Sound is asked for only now, and the video still works without it.
   const sound=await media.getUserMedia({audio:true}).catch(()=>null);if(!open)return sound?.getTracks().forEach(t=>t.stop());
   const type=['video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t)),parts=[],from=Date.now();
-  try{rec=new MediaRecorder(new MediaStream([...stream.getVideoTracks(),...(sound?.getAudioTracks()||[])]),{...(type?{mimeType:type}:{}),videoBitsPerSecond:2500000})}catch{sound?.getTracks().forEach(t=>t.stop());said('This browser cannot record video here. Use Add from device.');return draw()}
+  try{rec=new MediaRecorder(new MediaStream([...stream.getVideoTracks(),...(sound?.getAudioTracks()||[])]),{...(type?{mimeType:type}:{}),videoBitsPerSecond:2500000})}catch{sound?.getTracks().forEach(t=>t.stop());said('This browser cannot record video here. Close the camera and choose one from this device.');return draw()}
   rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
-  rec.onstop=()=>{clearInterval(tick);sound?.getTracks().forEach(t=>t.stop());const blob=new Blob(parts,{type:(rec.mimeType||type||'video/webm').split(';')[0]});if(blob.size){add({id:'MEDIA-'+id(),added:now(),kind:'video',blob,...at});said('Video added.')}draw()};
+  rec.onstop=()=>{clearInterval(tick);sound?.getTracks().forEach(t=>t.stop());const blob=new Blob(parts,{type:(rec.mimeType||type||'video/webm').split(';')[0]});if(blob.size)put({id:'MEDIA-'+id(),added:now(),kind:'video',blob,...at});draw()};
   rec.start(1000);const show=()=>{const n=Math.floor((Date.now()-from)/1000);if(n>=videoSeconds)return rec.stop();q('rec').textContent='Stop ('+(videoSeconds-n)+' s left)'};tick=setInterval(show,500);draw();show()};
  draw();return {close,draw}
 }
@@ -4374,8 +4375,8 @@ function openCamera(box,{pin,add,room,failed}){
 const crewTypes=[{value:'Road closure request',label:'Road closed'},{value:'Hazard',label:'Road hazard'},{value:'Culvert damage',label:'Culvert damage'},{value:'Bridge damage',label:'Bridge damage'}];
 function submission(mode,v){
  const t=k=>String(v[k]||'').trim().slice(0,k==='description'?4000:200),at=t('location'),crew=mode==='crew',attributes=crew?cleanAttributes(readAttrs(v)):{},type=crew?crewTypes.find(x=>x.value===v.type)?.value||'Hazard':'Message',point=located(v)?{lat:v.lat,lon:v.lon}:{},media=(v.media||[]).map(x=>located(x)||!located(point)?x:{...x,...point,by:'pin'});
- // A photo or video is never sent without a place. A message always has a name.
- if(crew?media.some(x=>!located(x)):!t('name'))return null;
+ // A photo or video is never sent without a place, or words saying where when the device could not find one. A message always has a name.
+ if(crew?!at&&media.some(x=>!located(x)):!t('name'))return null;
  const said=t('description')||(crew&&(v.type&&(at||located(v))||media.length)?[crewTypes.find(x=>x.value===type).label,attributes.cause,attributes.lanes&&attributes.lanes.toLowerCase()+' blocked'].filter(Boolean).join(', ')+(at?': '+at:''):'');
  if(!said||!validPointInput(v))return null;const at2=now();
  return {id:'FORM-'+id(),mode:crew?'field':'message',reviewState:'new',received:at2,occurred:at2,type,description:said,...(t('description')?{}:{auto:true}),location:at,...point,priority:v.significant?'Urgent':'Routine',...(crew?{dept:RB,claimedReporter:t('name')||'Crew member',attributes,...(media.length?{media}:{})}:{dept:'IMT',to:'OEM',message:true,claimedReporter:t('name'),position:t('position'),senderPhone:t('phone'),senderEmail:t('email')})}
@@ -4394,31 +4395,32 @@ function sendWaiting(){
  for(const r of waiting()){syncTabs();if(!(db.intake||[]).some(x=>x.id===r.id)&&!save(receive(db,{...r,received:now()})))break;sent++;keepWaiting(waiting().filter(x=>x.id!==r.id))}
  return sent
 }
-let formReady=null,unreachable=false,lastSent=null,lastForm='',sendingNow=null;
+let signalChanged=null,formReady=null,unreachable=false,lastSent=null,lastForm='',sendingNow=null;
 // A phone can say it is connected when it is not, so the site itself has to answer before anything leaves the list.
 async function reachable(){if(noSignal())return false;if(!/^http/.test(location.protocol))return true;try{await fetch(location.pathname,{method:'HEAD',cache:'no-store',signal:AbortSignal.timeout(6000)});return true}catch{return false}}
 // What is happening to reports on this device, in one place: sent, waiting, or saved without a signal.
 function drawSignal(){
- const el=$('#signal');if(!el)return;const list=waiting(),n=list.length,off=noSignal()||unreachable,what=publicForm==='crew'?'Reports, photos, and video are':'Messages are',one=n===1;
- const [tone,title,text]=off?['off',n?plural(n,'report','reports')+' saved here, waiting for signal':'No signal. You can keep reporting.',(n?(one?'It sends':'They send')+' by '+(one?'itself':'themselves')+' when signal returns.':what+' saved on this device and sent automatically when signal returns.')+' Leave this page open, or open it again once you have signal.'+(publicForm==='crew'&&!n?' The map may be blank, but your location still works.':'')]
+ const el=$('#signal');if(!el)return;const list=waiting(),n=list.length,off=noSignal()||unreachable,crew=publicForm==='crew',one=n===1;
+ const [tone,title,text]=off?['off',n?plural(n,'report','reports')+' saved here, waiting for signal':'No signal. Keep going.',(n?(one?'It sends':'They send')+' by '+(one?'itself':'themselves')+' when signal returns.':(crew?'Reports, photos, and video are':'Messages are')+' saved on this device and sent when signal returns.')+' Leave this page open, or open it again once you have signal.']
   :n?['wait','Sending '+plural(n,'saved report','saved reports')+'…','This page keeps trying until '+(one?'it arrives':'they arrive')+'.']
   :lastSent?['ok',plural(lastSent.n,'saved report','saved reports')+' sent at '+when(lastSent.at)+'.','Nothing is waiting on this device.']
-  :['ok','Connected. Reports send right away.',formReady===false?'If you lose signal, keep this page open. Reports are saved here and sent automatically when it returns.':formReady?'This form also opens and works without signal. Reports are saved here and sent automatically when it returns.':''];
- document.title=(n?'('+n+' waiting) ':'')+(publicForm==='crew'?'Road crew report':'IMT message')+' | LPC OEM OIS';
- el.className='signal '+tone;el.innerHTML='<strong>'+E(title)+'</strong>'+(text?'<span>'+E(text)+'</span>':'')+(n?'<ul>'+list.map(r=>'<li>'+E([r.mode==='field'?crewTypes.find(x=>x.value===r.type)?.label||r.type:'Message: '+brief(r.description),r.location,r.media?.length&&mediaCount(r.media),'saved '+when(r.occurred)].filter(Boolean).join(' · '))+'</li>').join('')+'</ul>':'');
- const box=document.createElement('div');box.className='actions';if(n&&!noSignal())box.append(action('Send now',trySending));if(pretendOff||!noSignal())box.append(action(pretendOff?'Turn signal back on':'Test: try it without signal',()=>{pretendOff=!pretendOff;pretendOff?drawSignal():trySending()}));el.append(box)
+  :['ok','Signal is on.',formReady===false?'If you lose signal, keep this page open. Reports are saved here.':formReady?'Works without signal too.':'Getting ready to work without signal…'];
+ document.title=(n?'('+n+' waiting) ':'')+(crew?'Road crew report':'IMT message')+' | LPC OEM OIS';
+ // The crew form lists its reports below, with a backup button on each.
+ el.className='signal '+tone;el.innerHTML='<strong>'+E(title)+'</strong><span>'+E(text)+'</span>'+(n&&!crew?'<ul>'+list.map(r=>'<li>'+E([r.mode==='field'?crewTypes.find(x=>x.value===r.type)?.label||r.type:'Message: '+brief(r.description),r.location,'saved '+when(r.occurred)].filter(Boolean).join(' · '))+'</li>').join('')+'</ul>':'');
+ const box=document.createElement('div');box.className='actions';if(n&&!noSignal())box.append(action('Send now',trySending));if(pretendOff||!noSignal())box.append(action(pretendOff?'Turn signal back on':'Test: try it without signal',()=>{pretendOff=!pretendOff;pretendOff?drawSignal():trySending()}));el.append(box);drawMine();signalChanged?.()
 }
 // Runs when the form opens, when signal returns, when the page is looked at again, and every 20 seconds while anything is waiting.
 function trySending(){
  return sendingNow||=(async()=>{
   if(waiting().length){unreachable=!await reachable()&&!noSignal();if(!unreachable){const sent=sendWaiting();if(sent)lastSent={n:sent,at:now()}}}else unreachable=false;
-  drawSignal();if(lastForm&&!waiting().some(r=>r.id===lastForm)&&$('#publicform')?.dataset.held)drawSent(false)
- })().finally(()=>{sendingNow=null})
+  drawSignal()
+ })().finally(()=>{sendingNow=null;if(lastForm&&$('#publicform')?.dataset.held)drawSent(waiting().some(r=>r.id===lastForm))})
 }
 // What the person sees after pressing Send. It changes to Sent by itself once a saved report has gone.
 function drawSent(held){
  const crew=publicForm==='crew',card=$('#publicform');if(!card)return;if(held)card.dataset.held='1';else delete card.dataset.held;
- card.querySelector('h1').textContent=held?'Saved on this device. Not sent yet.':'Sent';card.querySelector('p').textContent=(held?'Nothing more to do. Your '+(crew?'report, photos, and location send':'message sends')+' automatically when signal returns.':crew?'Road & Bridge will review your report.':'OEM has your message.')+' Reference '+lastForm.slice(-6).toUpperCase()+'.'
+ card.querySelector('h1').textContent=held?sendingNow&&!noSignal()?'Saved on this device. Sending…':'Saved on this device. Not sent yet.':'Sent';card.querySelector('p').textContent=(held?'Nothing more to do. Your '+(crew?'report, photos, and location send':'message sends')+' automatically when signal returns.':crew?'Road & Bridge will review your report.':'OEM has your message.')+' Reference '+lastForm.slice(-6).toUpperCase()+'.'
 }
 function startOffline(){
  const again=()=>{if(!document.hidden&&waiting().length)trySending()};trySending();addEventListener('online',trySending);addEventListener('offline',()=>drawSignal());addEventListener('focus',again);addEventListener('pageshow',again);document.addEventListener('visibilitychange',again);setInterval(()=>{if(waiting().length)trySending()},20000);
@@ -4426,51 +4428,113 @@ function startOffline(){
  const sw=navigator.serviceWorker;if(!sw){formReady=false;return drawSignal()}sw.register('sw.js',{scope:location.pathname+'?form='}).then(()=>sw.ready).then(()=>{formReady=true;drawSignal()}).catch(()=>{formReady=false;drawSignal()})
 }
 function drawPublicForm(){
- const crew=publicForm==='crew',main=$('#main'),files=[];role='viewer';page='public';document.body.classList.add('public');$('#tests').hidden=true;$('#sample-note').textContent='EXERCISE · Test form · Sends to '+testNames.get(drill)+' in this browser only';
- document.title=(crew?'Road crew report':'IMT message')+' | LPC OEM OIS';main.className='single';
- lastForm='';main.innerHTML='<div class="signal" id="signal" role="status"></div><section class="card" id="publicform"><h1>'+(crew?'Road crew report':'IMT message')+'</h1><p>'+(crew?'Report a road problem to Road &amp; Bridge for review. Take a photo, or choose what it is and where. Everything else is optional.':'For Incident Management Team members. Your message goes to OEM, and every department can see it with your name.')+'</p><form novalidate>'+
- (crew?chipField('type','What is it?',crewTypes)+'<fieldset class="chips"><legend>Photos and video</legend><div class="actions"><button type="button" data-camera>Open camera</button><button type="button" data-add>Add from device</button></div><input type="file" accept="image/*,video/*" multiple data-file hidden><div class="camera" data-cam hidden></div><div class="media" data-files></div><div class="actions" data-keep></div><p class="muted" data-filenote role="status"></p><p class="muted">'+(needsPress()?'Photos you take can be kept on this phone, with the place, time, and what you entered inside the file.':'Each photo you take is also saved to this device, with the place, time, and what you entered inside the file.')+'</p></fieldset>'+placeHTML({})+'<div class="formmap" aria-label="Map. Press the spot, or drag the pin."></div>'+chipField('attr_lanes','Lanes blocked (optional)',ATTRS.lanes.options)+chipField('attr_cause','Cause (optional)',ATTRS.cause.options)+'<div class="flags">'+urgentToggle+'</div>'+textField('description','What did you find? (optional)','','maxlength="4000"')+'<div class="fields">'+field('name','Your name or unit (optional)','','maxlength="200" autocomplete="name"')+'</div>'
- :'<div class="fields">'+field('name','Your name','','maxlength="200" autocomplete="name"')+field('position','Position (optional)','','maxlength="200" placeholder="Example: Planning Section"')+'</div>'+placeHTML({}).replace('>Location<','>Location (optional)<')+'<div class="flags">'+urgentToggle+'</div>'+textField('description','Message','','maxlength="4000"')+'<div class="fields">'+field('phone','Phone (optional)','','type="tel" maxlength="200" autocomplete="tel"')+field('email','Email (optional)','','type="email" maxlength="200" autocomplete="email"')+'</div>')+
- '<div class="actions"><button class="primary" data-send>Send'+(crew?' for review':' message')+'</button></div><p class="feedback" role="status"></p></form></section>';
- const form=main.querySelector('form'),note=form.querySelector('.feedback'),send=form.querySelector('[data-send]'),values=()=>({...readPlace(vform(form)),media:files.map(mediaRow)});let camera=null;
- wirePlace(form);let busy=0;form.oninput=()=>{say(note,'');send.disabled=!!busy||!submission(publicForm,values());form.placed?.()};form.addEventListener('change',()=>form.oninput());
- if(crew){
-  const fileNote=form.querySelector('[data-filenote]'),strip=form.querySelector('[data-files]'),pin=()=>readPlace(vform(form)),room=()=>files.length<8;let problem='';
-  // Files with no place of their own use the report's pin, so they are only sent once there is one.
-  form.placed=()=>{const bare=files.filter(x=>!located(x)).length,set=located(pin());fileNote.textContent=[problem,bare?(set?plural(bare,'file uses','files use')+' the pin below as the location.':plural(bare,'file has','files have')+' no location. Press the spot on the map below to place '+(bare===1?'it':'them')+' before sending.'):''].filter(Boolean).join(' ');camera?.draw()};
-  const draw=()=>{strip.replaceChildren(...files.map((x,i)=>{const box=document.createElement('div'),v=document.createElement(x.kind==='video'?'video':'img'),where=document.createElement('small');v.src=x.url||(x.url=URL.createObjectURL(x.blob));if(x.kind==='video'){v.muted=true;v.controls=true;v.playsInline=true}else v.alt='Photo '+(i+1);where.textContent=located(x)?coordText(x.lat,x.lon)+(howPlaced(x)?', '+howPlaced(x):''):'No location yet';box.append(v,where,action('Remove',()=>{URL.revokeObjectURL(x.url);files.splice(i,1);draw();form.oninput()}));return box}));drawKeep()};
-  // An iPhone needs a press before a page can hand it a photo. Elsewhere this shows only if the first copy did not save.
-  const drawKeep=()=>{const box=form.querySelector('[data-keep]'),left=files.filter(x=>x.shot&&!x.saved);box.replaceChildren(...(left.length&&needsPress()?[action('Save '+plural(left.length,'photo','photos')+' to this phone',async()=>{await savePhotos(left,photoDetails(vform(form)));drawKeep()})]:[]))};
-  // The first place found becomes the report's place, until someone sets another.
-  const keep=x=>{if(files.some(y=>y.id===x.id||x.was&&(y.id===x.was||y.was===x.was)))throw Error('That photo is already added.');files.push(x);fillFrom(form,x);draw();form.oninput();if(!x.shot)return;if(needsPress())return 'Photo added.';savePhotos([x],photoDetails(vform(form)));return 'Photo added, and a copy saved to this device.'};
-  form.querySelector('[data-camera]').onclick=()=>{camera?.close();problem='';camera=openCamera(form.querySelector('[data-cam]'),{pin,room,add:keep,failed:t=>{problem=t;form.placed()}});form.placed()};
-  const input=form.querySelector('[data-file]');form.querySelector('[data-add]').onclick=()=>input.click();
-  input.onchange=async()=>{const list=[...input.files],bad=[];input.value='';busy++;form.oninput();for(const file of list){if(!room()){bad.push('Up to 8 files can be added.');break}try{keep(await readMedia(file))}catch(e){bad.push(e.message)}}busy--;problem=[...new Set(bad)].join(' ');form.oninput()};
-  formMap(form)
+ const crew=publicForm==='crew',main=$('#main');role='viewer';page='public';document.body.classList.add('public');$('#tests').hidden=true;$('#sample-note').textContent='EXERCISE · Test form · Sends to '+testNames.get(drill)+' in this browser only';
+ document.title=(crew?'Road crew report':'IMT message')+' | LPC OEM OIS';main.className='single';lastForm='';signalChanged=null;if(crew)return drawCrewForm(main);
+ main.innerHTML='<div class="signal" id="signal" role="status"></div><section class="card" id="publicform"><h1>IMT message</h1><p>For Incident Management Team members. Your message goes to OEM, and every department can see it with your name.</p><form novalidate><div class="fields">'+field('name','Your name','','maxlength="200" autocomplete="name"')+field('position','Position (optional)','','maxlength="200" placeholder="Example: Planning Section"')+'</div>'+placeHTML({}).replace('>Location<','>Location (optional)<')+'<div class="flags">'+urgentToggle+'</div>'+textField('description','Message','','maxlength="4000"')+'<div class="fields">'+field('phone','Phone (optional)','','type="tel" maxlength="200" autocomplete="tel"')+field('email','Email (optional)','','type="email" maxlength="200" autocomplete="email"')+'</div><div class="actions"><button class="primary" data-send>Send message</button></div><p class="feedback" role="status"></p></form></section>';
+ const form=main.querySelector('form'),note=form.querySelector('.feedback'),send=form.querySelector('[data-send]'),values=()=>readPlace(vform(form));
+ wirePlace(form);form.oninput=()=>{say(note,'');send.disabled=!submission(publicForm,values())};form.addEventListener('change',()=>form.oninput());form.oninput();drawSignal();
+ form.onsubmit=e=>{
+  e.preventDefault();if(send.disabled)return;send.disabled=true;const record=submission(publicForm,values());if(!record){send.disabled=false;return say(note,'Check the location, then send again.',true)}
+  if(!hold(record)){send.disabled=false;return say(note,noRoom,true)}
+  showSent(record)
  }
- form.oninput();drawSignal();
+}
+const noRoom='Not saved. Storage on this device is full or blocked. Copy your text before closing.';
+// The report is already safe on this device, so this shows at once and changes by itself when the report has gone.
+function showSent(record){
+ const crew=publicForm==='crew',main=$('#main');lastSent=null;lastForm=record.id;signalChanged=null;
+ main.innerHTML='<div class="signal" id="signal" role="status"></div><section class="card" id="publicform"><h1 role="status" tabindex="-1"></h1><p></p><div class="keepbox" hidden></div><div class="actions"></div></section>'+(crew?mineHTML:'');
+ const again=action(crew?'Start another report':'Send another message',drawPublicForm,!crew||!needsPress());main.querySelector('.actions').append(again);drawSent(true);drawSignal();if(crew)again.classList.add('huge');$('#publicform h1').focus({preventScroll:true});scrollTo(0,0);
+ if(crew)drawBackup(record);
+ (async()=>{await sendingNow;await trySending();if(!waiting().some(r=>r.id===record.id))lastSent=null;drawSignal()})()
+}
+
+// ---------- Road crew report: photos, then info, then send ----------
+// Every photo and answer is kept on the device as it is entered, so a closed page, a phone call, or a dead battery loses nothing.
+const readSaved=(k,or)=>{try{return JSON.parse(exerciseStorage.getItem(k))??or}catch{return or}},writeSaved=(k,x)=>{try{exerciseStorage.setItem(k,JSON.stringify(x));return true}catch{return false}};
+const DRAFT=KEY+'-draft',MINE=KEY+'-mine',CREWNAME='lpc-ois-crew-name',draftFile=x=>'DRAFT-'+x.id,dropFile=x=>mediaStore('readwrite',s=>s.delete(draftFile(x))).catch(()=>{});
+const crewSteps=['Photos','Info','Send'],crewIcons={'Road closure request':'closure',Hazard:'hazard','Culvert damage':'culvert','Bridge damage':'bridge'};
+const mineHTML='<section class="card mine" id="mine" hidden><h2>Reports on this device</h2><ul></ul></section>';
+function drawCrewForm(main){
+ const files=[];main.innerHTML='<div class="signal" id="signal" role="status"></div><section class="card crew" id="publicform"><h1>Road crew report</h1><ol class="steps">'+crewSteps.map((t,i)=>'<li><button type="button" data-go="'+(i+1)+'"><b>'+(i+1)+'</b>'+t+'</button></li>').join('')+'</ol><p class="picked-up" data-restored hidden></p><form novalidate>'+
+ '<section data-step="1"><h2 tabindex="-1">Take photos</h2><p>Show the problem and the road around it. No photo? Skip this step.</p><button type="button" class="primary huge" data-camera>'+icon('camera')+'Open camera</button><button type="button" class="huge" data-add>Choose from this device</button><input type="file" accept="image/*,video/*" multiple data-file hidden><div class="camera" data-cam hidden></div><div class="media" data-files></div><p class="note" data-filenote role="status"></p></section>'+
+ '<section data-step="2" hidden><h2 tabindex="-1">What and where</h2>'+chipField('type','What is it?',crewTypes)+chipField('attr_lanes','Lanes blocked (optional)',ATTRS.lanes.options)+placeHTML({})+chipField('attr_cause','Cause (optional)',ATTRS.cause.options)+'<div class="flags">'+urgentToggle+'</div>'+textField('description','What did you find? (optional)','','maxlength="4000"')+field('name','Your name or unit (optional)','','maxlength="200" autocomplete="name"')+'</section>'+
+ '<section data-step="3" hidden><h2 tabindex="-1">Check and send</h2><div data-review></div></section>'+
+ '<p class="feedback" role="status"></p><div class="stepbar"><button type="button" data-back>Back</button><button class="primary" data-next></button></div></form></section>'+mineHTML;
+ const card=$('#publicform'),form=main.querySelector('form'),q=x=>card.querySelector('[data-'+x+']'),note=form.querySelector('.feedback'),next=q('next'),fileNote=q('filenote'),strip=q('files'),values=()=>({...readPlace(vform(form)),media:files.map(mediaRow)}),pin=()=>readPlace(vform(form)),room=()=>files.length<8;
+ let step=1,busy=0,loading=false,sending=false,problem='',camera=null;
+ form.querySelectorAll('[name=type]').forEach(x=>x.nextElementSibling.insertAdjacentHTML('afterbegin',icon(crewIcons[x.value])));
+ const keepDraft=()=>{if(!loading&&!sending)writeSaved(DRAFT,{v:vform(form),step,files:files.map(({blob,url,...x})=>x)})};
+ const bare=()=>located(pin())?0:files.filter(x=>!located(x)).length;
+ const nextLabel=()=>{next.textContent=step===1?files.length?'Next':'Skip photos':step===2?'Next':noSignal()?'Save report':'Send report';next.className=step===1&&!files.length?'':'primary';q('camera').lastChild.data=files.length?'Take another':'Open camera';next.disabled=!!busy||sending||step===3&&!submission('crew',values())};
+ // Nothing on a step holds it up. Only sending needs a photo, or what it is and where, or a few words.
+ const review=()=>{
+  const v=values(),t=k=>String(v[k]||'').trim(),rows=[['What',crewTypes.find(x=>x.value===v.type)?.label],['Where',[t('location'),located(v)?'pinned':t('location')&&'no pin'].filter(Boolean).join(', ')],['Lanes blocked',t('attr_lanes')],['Cause',t('attr_cause')],['Urgent',v.significant?'Yes':''],['Details',t('description')],['From',t('name')]].filter(r=>r[1]);
+  const box=q('review'),short=!submission('crew',v),missing=short?bare()&&!t('location')?'Your photos need a location. Press Change info, then Use my location, or type where you are.':'Add a photo, or choose what it is and where.':'';
+  box.innerHTML='<div class="part"><h3>'+E(files.length?mediaCount(files):'No photos')+'</h3><div class="shots"></div></div><div class="part"><h3>Info</h3>'+(rows.length?'<dl>'+rows.map(([k,x])=>'<dt>'+E(k)+'</dt><dd>'+E(x)+'</dd>').join('')+'</dl>':'<p>Nothing entered.</p>')+'</div>'+(missing?'<p class="note">'+E(missing)+'</p>':'<p>'+(noSignal()?'No signal. The report is saved on this device and sends when signal returns.':'It goes to Road &amp; Bridge for review.')+' A backup is saved on this device either way.</p>');
+  const [a,b]=box.querySelectorAll('.part');a.append(action(files.length?'Change photos':'Add photos',()=>go(1)));b.append(action('Change info',()=>go(2)));
+  a.querySelector('.shots').append(...files.map((x,i)=>{const el=document.createElement(x.kind==='video'?'video':'img');el.src=x.url;if(x.kind==='video')el.muted=true;else el.alt='Photo '+(i+1);return el}))};
+ // Without a place yet, the device is asked once on arriving at Info. It works with no signal.
+ const findMe=()=>{const v=pin();if(!located(v)&&!v.nopin&&!String(v.location||'').trim())form.querySelector('[data-me]').click()};
+ const go=(n,focus=true)=>{camera?.close();step=n;if(focus)q('restored').hidden=true;say(note,'');form.querySelectorAll('[data-step]').forEach(s=>s.hidden=+s.dataset.step!==n);card.querySelectorAll('[data-go]').forEach(b=>+b.dataset.go===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));q('back').hidden=n===1;if(n===3)review();if(n===2){if(!loading)findMe()}nextLabel();keepDraft();if(focus){n===1?scrollTo(0,0):card.scrollIntoView();form.querySelector('[data-step="'+n+'"] h2').focus({preventScroll:true})}};
+ wirePlace(form);form.oninput=()=>{say(note,'');form.placed();nextLabel();if(step===3)review();keepDraft()};form.addEventListener('change',()=>form.oninput());
+ // Files with no place of their own use the report's pin, so they are only sent once there is one.
+ form.placed=()=>{const n=files.filter(x=>!located(x)).length;fileNote.textContent=[problem,n?plural(n,'file has','files have')+' no location. '+(located(pin())?'The location on the Info step is used.':'You can add it on the next step.'):''].filter(Boolean).join(' ');camera?.draw()};
+ const draw=()=>strip.replaceChildren(...files.map((x,i)=>{const box=document.createElement('div'),v=document.createElement(x.kind==='video'?'video':'img'),where=document.createElement('small');v.src=x.url||(x.url=URL.createObjectURL(x.blob));if(x.kind==='video'){v.muted=true;v.controls=true;v.playsInline=true}else v.alt='Photo '+(i+1);where.textContent=located(x)?'Location saved'+(howPlaced(x)?', '+howPlaced(x):''):'No location yet';box.append(v,where,action('Remove',()=>{URL.revokeObjectURL(x.url);files.splice(files.indexOf(x),1);dropFile(x);draw();form.oninput()}));return box}));
+ // The first place found becomes the report's place, until someone sets another.
+ const keep=x=>{if(files.some(y=>y.id===x.id||x.was&&(y.id===x.was||y.was===x.was)))throw Error('That photo is already added.');files.push(x);mediaStore('readwrite',s=>s.put(x.blob,draftFile(x))).catch(()=>{problem='This device has no room to keep the photos yet. Send this report before closing the page.';form.placed()});fillFrom(form,x);draw();form.oninput();return (x.kind==='video'?'Video':'Photo')+' '+files.length+' added.'};
+ q('camera').onclick=()=>{camera?.close();problem='';camera=openCamera(q('cam'),{pin,room,add:keep,found:x=>{fillFrom(form,x);draw();form.oninput()},failed:t=>{problem=t;form.placed()}});form.placed()};
+ const input=q('file');q('add').onclick=()=>input.click();
+ input.onchange=async()=>{const list=[...input.files],bad=[];input.value='';busy++;form.oninput();for(const file of list){if(!room()){bad.push('Up to 8 files can be added.');break}try{keep(await readMedia(file))}catch(e){bad.push(e.message)}}busy--;problem=[...new Set(bad)].join(' ');form.oninput()};
+ card.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));q('back').onclick=()=>go(step-1);
+ const last=exerciseStorage.getItem(CREWNAME);if(last)form.elements.name.value=last;
+ // Unfinished work from before comes back by itself.
+ const was=readSaved(DRAFT,null);
+ if(was?.v&&(was.files?.length||['type','description','location'].some(k=>was.v[k]))){
+  for(const [k,x] of Object.entries(was.v)){const el=form.elements[k];if(!el)continue;if(k==='type'||k.startsWith('attr_'))setChip(form,k,x);else if(el.type==='checkbox')el.checked=true;else el.value=x}
+  form.showPoint();const line=q('restored');line.hidden=false;line.append('Your unfinished report is back. ',action('Start over',()=>{sending=true;camera?.close();(was.files||[]).concat(files).forEach(dropFile);writeSaved(DRAFT,null);drawPublicForm()}));
+  loading=true;busy++;(async()=>{for(const x of was.files||[]){const blob=await mediaStore('readonly',s=>s.get(draftFile(x))).catch(()=>null);if(blob)files.push({...x,blob})}busy--;loading=false;if(!form.isConnected)return;draw();form.oninput();if(step===3)review()})();
+  go([1,2,3].includes(was.step)?was.step:1,false)
+ }else go(1,false);
+ form.oninput();signalChanged=()=>{nextLabel();if(step===3)review()};drawSignal();
  form.onsubmit=async e=>{
-  e.preventDefault();if(send.disabled)return;send.disabled=true;say(note,'Sending…');
-  camera?.close();const v=values(),facts=crew?photoDetails(v):null,record=submission(publicForm,v);if(!record){send.disabled=false;return say(note,'Check the location, then send again.',true)}
-  try{for(const x of files){const at=record.media.find(m=>m.id===x.id),blob=x.kind==='photo'?await geotag(x.blob,at,facts):x.blob;await mediaStore('readwrite',s=>s.put(blob,x.id))}}catch{send.disabled=false;return say(note,'The photos or video could not be saved. Remove some and try again.',true)}
-  if(!hold(record)){send.disabled=false;return say(note,'Not saved. Storage on this device is full or blocked. Copy your text before closing.',true)}
-  navigator.storage?.persist?.().catch(()=>{});lastSent=null;lastForm=record.id;await sendingNow;await trySending();const held=waiting().some(r=>r.id===record.id);if(!held)lastSent=null;
-  main.innerHTML='<div class="signal" id="signal" role="status"></div><section class="card" id="publicform"><h1></h1><p></p><div class="actions"></div></section>';drawSent(held);
-  const again=action(crew?'Send another report':'Send another message',drawPublicForm,true);main.querySelector('.actions').append(again);offerPhotos(files.filter(x=>x.shot),facts);drawSignal();again.focus();scrollTo(0,0)
+  e.preventDefault();if(next.disabled)return;if(step<3)return go(step+1);
+  const v=values(),facts=photoDetails(v),record=submission('crew',v);if(!record)return review();sending=true;nextLabel();say(note,'Saving…');
+  const stop=t=>{sending=false;nextLabel();say(note,t,true)};
+  try{for(const x of files){const at=record.media.find(m=>m.id===x.id),blob=x.kind==='photo'?await geotag(x.blob,at,facts):x.blob;await mediaStore('readwrite',s=>s.put(blob,x.id))}}catch{return stop('The photos or video could not be saved. Remove some and try again.')}
+  if(!hold(record))return stop(noRoom);
+  navigator.storage?.persist?.().catch(()=>{});writeSaved(MINE,[record,...readSaved(MINE,[])].slice(0,20));writeSaved(DRAFT,null);files.forEach(dropFile);try{exerciseStorage.setItem(CREWNAME,facts.name)}catch{}
+  showSent(record)
  }
 }
-// After sending, the phone's own copies can be saved with the finished report inside them. Nobody has to.
-function offerPhotos(shots,facts){
- const now=JSON.stringify(facts),list=shots.filter(x=>x.saved!==now),card=$('#publicform');if(!list.length)return;const box=document.createElement('div'),first=list.some(x=>!x.saved);box.className='keepbox';
- box.innerHTML='<p>'+(first?'Keep '+(list.length===1?'this photo':'these photos')+' on this phone, with the place, time, and report inside the file.'+(needsPress()?' Choose Save Image'+(list.length>1?'s':'')+'.':''):'The copies on this device were saved before the report was finished.')+' Road &amp; Bridge can add '+(list.length===1?'it':'them')+' to a road issue later if you email '+(list.length===1?'it':'them')+'. Texting a photo can remove what is inside.</p>';
- const b=action(first?'Save '+plural(list.length,'photo','photos')+' to this phone':'Save again with the full report',async()=>{b.disabled=true;if(await savePhotos(list,facts))box.innerHTML='<p>'+(needsPress()?'Done.':'Saved to this device.')+'</p>';else b.disabled=false});box.append(b);card.append(box)
+// ---------- The crew's own copy ----------
+// Built from the saved report, so it can be made again at any time. Each photo carries the whole report inside it; a report without photos is a text file.
+const recordFacts=r=>({type:r.type,location:r.location||'',cause:r.attributes?.cause||'',lanes:r.attributes?.lanes||'',urgent:r.priority==='Urgent',description:r.auto?'':r.description,name:r.claimedReporter==='Crew member'?'':r.claimedReporter||''});
+function reportText(r){
+ const d=recordFacts(r);return [['Road crew report',r.id.slice(-6).toUpperCase()],['Time',r.occurred.replace('T',' ')],['What',crewTypes.find(x=>x.value===r.type)?.label||r.type],['Where',r.location],['Coordinates',located(r)?coordText(r.lat,r.lon):''],['Lanes blocked',d.lanes],['Cause',d.cause],['Urgent',d.urgent?'Yes':''],['Details',d.description],['From',d.name],['Files',r.media?.length?mediaCount(r.media):'']].filter(x=>x[1]).map(x=>x.join(': ')).join('\r\n')+'\r\n'
 }
-// A small map for the crew form. Press the spot, or drag the pin.
-function formMap(form){
- const el=form.querySelector('.formmap');if(!globalThis.L){el.remove();return}
- const map=L.map(el,{scrollWheelZoom:false}).setView(...countyView);L.tileLayer(basemaps.street[1],basemaps.street[2]).addTo(map);let pin=null;const show=form.showPoint;
- form.showPoint=()=>{show();const v=readPlace(vform(form));if(!located(v)){pin?.remove();pin=null;return}if(pin)pin.setLatLng([v.lat,v.lon]);else{pin=draftPin([v.lat,v.lon],'Report location. Drag to adjust.',()=>form).addTo(map);pin.on('dragend',()=>{const p=pin.getLatLng();form.placeAt(p.lat,p.lng)})}map.setView([v.lat,v.lon],Math.max(map.getZoom(),14))};
- map.on('click',e=>form.placeAt(e.latlng.lat,e.latlng.lng))
+async function backupFiles(r){
+ const d=recordFacts(r),files=[];
+ for(const m of r.media||[]){const b=await mediaStore('readonly',s=>s.get(m.id)).catch(()=>null);if(!b)continue;const type=m.kind==='video'?b.type||'video/mp4':'image/jpeg',end=m.kind==='video'?{'video/webm':'.webm','video/quicktime':'.mov'}[type]||'.mp4':'.jpg';files.push(new File([b],photoName(m,d).replace(/\.jpg$/,end),{type,lastModified:+new Date(m.added)}))}
+ if(!files.some(f=>f.type==='image/jpeg'))files.push(new File([reportText(r)],photoName({added:r.occurred,id:r.id},d).replace(/\.jpg$/,'.txt'),{type:'text/plain'}));
+ return files
+}
+// Android and computers take the files without asking. An iPhone needs one press on its share sheet.
+async function saveBackup(files){
+ if(needsPress()&&navigator.canShare?.({files})){try{await navigator.share({files});return true}catch{return false}}
+ for(const [i,f] of files.entries()){if(i)await new Promise(ok=>setTimeout(ok,400));saveFile(f.name,f,f.type)}return true
+}
+async function drawBackup(r){
+ const box=$('#publicform .keepbox'),files=await backupFiles(r),press=needsPress(),short=(r.media||[]).length>files.filter(f=>f.type!=='text/plain').length;if(!box?.isConnected)return;
+ const pics=files.filter(f=>f.type!=='text/plain').length,what=pics?mediaCount(r.media):'the report',say=document.createElement('p');box.hidden=false;box.append(say);
+ const told=()=>say.textContent=(press?'Backup saved: ':'Backup sent to this device’s downloads: ')+what+'.'+(files.some(f=>f.type==='image/jpeg')?' The whole report is inside each photo.':'')+(short?' Some files could not be read.':'');
+ const b=action(press?'Save backup to this device':'Save backup again',async()=>{b.disabled=true;if(await saveBackup(files)){told();b.textContent='Save backup again';b.className=''}b.disabled=false});b.classList.add('huge');box.append(b);
+ if(press){b.classList.add('primary');say.textContent='Last step: keep your own copy. Press the button, then '+(files.some(f=>f.type==='text/plain')?'Save to Files.':pics>1?'Save '+pics+' Images.':'Save Image.')}else{await saveBackup(files);told()}
+}
+// The newest reports made on this device, and any still waiting, so a crew can see what has gone and save a backup again.
+function drawMine(){
+ const el=publicForm==='crew'&&$('#mine');if(!el)return;const left=new Set(waiting().map(r=>r.id)),list=readSaved(MINE,[]).filter((r,i)=>i<6||left.has(r.id));el.hidden=!list.length;
+ el.querySelector('ul').replaceChildren(...list.map(r=>{const li=document.createElement('li'),t=document.createElement('span'),tag=document.createElement('b');tag.textContent=left.has(r.id)?'Waiting':'Sent';tag.className=left.has(r.id)?'wait':'ok';t.textContent=[crewTypes.find(x=>x.value===r.type)?.label||r.type,r.location,r.media?.length&&mediaCount(r.media),when(r.occurred)].filter(Boolean).join(' · ');const b=action('Save backup',async()=>{b.disabled=true;await saveBackup(await backupFiles(r));b.disabled=false});li.append(tag,t,b);return li}))
 }
 function drawTestSwitch(){
  const bar=$('#tests');if(!bar)return;

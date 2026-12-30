@@ -157,7 +157,7 @@ The owner has an ArcGIS Online license for testing. [A trial form](../survey123/
 
 ## Completed — in-app camera, map focus, separate road issues, IMT names, and contacts, 2026-12-19
 
-- The crew form takes its own photos and video and will not do so without a location.
+- The crew form takes its own photos and video, and will not send them without a location.
 - Pressing a card moves the map to it and rings its pin.
 - Every road problem is its own numbered issue.
 - The message form is for the IMT and shows the sender's name.

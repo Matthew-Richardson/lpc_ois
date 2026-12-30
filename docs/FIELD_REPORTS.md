@@ -1,18 +1,19 @@
 # Road & Bridge field reports, with or without a signal
 
 **Before leaving the yard, with signal**
-1. Open the Road crew report. Wait for "This form also opens and works without signal."
+1. Open the Road crew report. Wait for "Works without signal too."
 2. Allow the camera and location.
-3. Look over the map of the area you are going to. Map pictures you have seen stay on the device.
 
-**In the field**
-1. Open the form. It opens with no signal.
-2. Take the photo, or choose what it is and where. Location comes from the device and needs no signal.
-3. Press Send for review. With no signal it says "Saved on this device. Not sent yet." Nothing more to do.
-4. Make as many reports as needed. Each is its own report.
+**In the field, with or without signal**
+1. **Photos.** Press Open camera and take what you need, then Done. No photo? Press Skip photos.
+2. **Info.** Press what it is. Your location fills in by itself; it needs no signal. If location is off, type where you are. Everything else is optional.
+3. **Send.** Check it and press Send report. With no signal the button says Save report, and the report waits on the device.
+4. **Backup.** Your copy goes to the device's downloads. On an iPhone, press Save backup to this device, then Save Image.
+
+Stopped halfway? Open the form again: your photos and answers are still there.
 
 **Back in signal**
-1. Open the form. Waiting reports send by themselves. Send now is there if they do not.
+1. Open the form. Waiting reports send by themselves. Send now is there if they do not. Reports on this device shows Waiting or Sent for each, and can save a backup again.
 2. Do not clear the browser's data while reports are waiting.
 
 **Road & Bridge office**

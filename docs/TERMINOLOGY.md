@@ -64,7 +64,7 @@ Each option also shows one plain sentence, kept in `explain` in index.html.
 
 **Issue** and **Activity** are the two starting buttons in every workspace. **Issue**: something followed until it is over. **Activity**: something reported, logged, or asked for. **Road or other issue** is the issue form for departments other than Road & Bridge (**Road condition report**).
 
-**Add photos** (on a road issue, and in its form), **Choose photos or video**, **Already in the records**. On the crew form: **Save photos to this phone**, **Save again with the full report**.
+**Add photos** (on a road issue, and in its form), **Choose photos or video**, **Already in the records**. On the crew form: steps **Photos**, **Info**, **Send**; **Save backup to this device**, **Save backup again**, **Reports on this device** (**Waiting**, **Sent**), **Start over**.
 
 **Dashboard**: the read-only TV view for the EOC (screen button beside Dark mode). **Full screen**, **Exit dashboard**.
 

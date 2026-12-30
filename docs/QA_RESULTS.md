@@ -1,5 +1,9 @@
 # Iteration results — 2026-12-18
 
+## Road crew report in three steps, 2026-12-30
+
+Automated: 378 checks: 373 pass, 0 fail, 5 skipped. In Chrome with a disposable profile at phone size, with a stand-in camera and location: the form opened with the server off, and again from a cold start with no internet at all; two photos and answers survived a reload; the report saved, backed up to downloads, and stayed waiting after another reload; it and a second report without photos sent by themselves once the server was back, once each, with the photos readable in the workspace. The form's map was then removed at the owner's request; with location refused, photos still worked, Send asked for a location, and typing one was enough. The iPhone path was checked only by imitating one: one press handed the photo to the share sheet. The IMT message still sent, and `#oem` did not open offline. Not checked: a real iPhone or Android phone, a real camera or GPS, video in the new camera screen, gloves or bright sun, and a full device.
+
 ## EOC dashboard, 2026-12-30
 
 Automated: 376 checks: 371 pass, 0 fail, 5 skipped. In the in-app browser: the flood sample at 1920 × 1080 and 1366 × 768, Plane crash / MCI at 1920 × 1080, and Wildfire at 3840 × 2160. All rows fit whole, all 18 road issues took a turn, a zone status change showed at once (then taken out), Esc brought back Activity and light mode, and opening `#oem/dashboard` directly worked. Not checked: a real TV, Full screen, and keeping the screen awake for hours.
