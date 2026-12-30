@@ -125,11 +125,11 @@ Use Chrome with a disposable profile. Restart `scripts/preview.py` if it was sta
 3. Change the status of a public road: the public map shows the new status. Reopen or delete it: it leaves.
 4. Press Public view: a public pin shows no description, contact, or caller.
 5. In each workspace: open every report. Key choices, location, and Urgent are above the message, and Submit is last. With a choice focused, type a letter: it goes to the message. Then rest the mouse on the tool strip (names show), then on each group (it opens, and closes when the mouse leaves). Choose each tool, then press the map: the right report opens with type and place filled in. Choose a tool twice, Esc, and Select: each puts it away. Place a POD and a Check-in location: each has its own name and picture. On a phone, names always show and a press opens a group.
-6. With Select on, press an empty spot: a ring marks it and the map tool strip opens in place with its group names, At this spot with a close ×, and New activity here on top. Sites, then Shelter, opens its report with the pin there; Closed (stretch) starts at that spot; Measure takes it as the first point. The ×, Esc, or Select closes the strip. 7. Accept a request, assign or reassign one, Track as issue, Edit details, change a location, log an update, add a contact: each message offers Undo, which puts it back; after another change, Undo says something has changed. With a report open, press the map: the pin moves. The red × inside the Location box (Remove pin) clears the pin and the address. Press the map to close a popup: nothing new opens. Close a report that has a pin: the pin goes away.
+6. With Select on, press an empty spot: a ring marks it and the map tool strip opens in place with its group names, At this spot with a close ×, and Issue here and Activity here on top. Sites, then Shelter, opens its report with the pin there; Closed (stretch) starts at that spot; Measure takes it as the first point. The ×, Esc, or Select closes the strip. 7. Accept a request, assign or reassign one, Track as issue, Edit details, change a location, log an update, add a contact: each message offers Undo, which puts it back; after another change, Undo says something has changed. With a report open, press the map: the pin moves. The red × inside the Location box (Remove pin) clears the pin and the address. Press the map to close a popup: nothing new opens. Close a report that has a pin: the pin goes away.
 
 ## Zone page and LPCAlert
 
-1. Only OEM sees Zone, LPCAlert, and Regroup. Regroup opens in a new tab.
+1. Only OEM sees Zone, LPCAlert, and Links. Links lists Regroup, lpcgov.org, and readylaplata.org, each in a new tab; choosing one, pressing elsewhere, or Esc closes it. Check it at 375 px.
 2. Zone: draw a polygon, move a corner, add one from a small dot, Undo, Redo, then Save zone. It shows in Activity, and Undo takes it back.
 3. Point + radius: choose a distance, press the map, and compare the acres with a circle of that size.
 4. Split with line, Erase area, Merge zones, and Carve new zone: the total acres add up, and each zone's Activity history says what happened.
@@ -145,7 +145,54 @@ Use Chrome with a disposable profile. Restart `scripts/preview.py` if it was sta
 2. Save zone shows Check before saving. Back returns to the form with nothing saved; Save saves.
 3. Split a zone: the check names both parts with the next unused numbers (for example MEA-1 and MEA-2); split one again and both parts get new numbers..
 4. Change only the status: the check lists the status change and renames nothing.
-5. Mark alert sent on a zone card (Update) or on the Zone page: the card and zone row say Alert sent with the time; Undo removes it. Before that, an active zone card says No alert sent (amber unless Planning).
+5. As OEM, change a zone's status from its card and from the Zone page: it saves at once, then asks Was the LPCAlert sent for the new status, even if one was sent for the last status. Close the question: it stays on the card as the next step. Each answer changes the tag; Undo of the status brings back the earlier answer. Lifting a zone asks too. Other departments are never asked. As OEM, accept a request on an active zone and press Complete: it asks Was the LPCAlert sent? Yes marks the alert and completes it, and one Undo reverses both; Not yet opens LPCAlert with the zone and the request stays open; No alert needed completes it. As Road & Bridge, Complete asks nothing. Mark alert sent on a zone card (Update) or on the Zone page: the card and zone row say Alert sent with the time; Undo removes it. Before that, an active zone card says No alert sent (amber unless Planning).
+
+### Dashboard
+
+1. As OEM press the screen button beside Dark mode. The counts match Activity, everything fits without scrolling, and lists with more rows say 1 of N and turn by themselves. Every evacuation zone shows at once unless there are too many for the screen.
+2. Leave the mouse still for 6 seconds: the buttons and pointer hide. Move it: Full screen and Exit dashboard return. Esc exits, and light or dark is as it was.
+3. Change a record in another tab of the same browser: the dashboard follows within 5 seconds. Reload at `#oem/dashboard`: it opens again. Other workspaces have no button.
+4. Check 1920 × 1080 and 3840 × 2160.
+
+### Incident page
+
+1. As OEM press Incident (top right, beside Tutorial). The active incident is listed with its level buttons. Start an incident with only a hazard: it is named by hazard and date, at Monitor. Undo removes it.
+2. Press Partial activation, then Monitor: each posts once with Undo; the card names the latest change, who, and when. Close incident moves it under Closed. Two incidents can be active at once.
+3. As DECC the page works the same; a level change names Kati F. (DECC). Other workspaces have no Incident button and cannot post incident entries. The OEM log form offers only Decision, Action, Briefing, and Coordination.
+
+### Issue and Activity
+
+1. In every workspace two buttons show, each listing its types. Issue opens on the issue form, Activity on the usual report. Types are tabs; with only one there are no tabs. Viewer has neither.
+2. Type a message, then switch between Issue and Activity: the words carry over. Submit: neither button says Draft not submitted.
+3. As Call Center start a Road closure: it is assigned to Road & Bridge, and Call Center can update it but not change its status. Undo returns the draft.
+4. Press an empty spot on the map: Issue here and Activity here each open their form pinned there. Check 375 px and dark mode.
+
+### Password managers
+
+With 1Password on, and in Safari with Apple Passwords and Contacts AutoFill on: click into Location, Name, the map search, the message, a contact's name, phone, and email, and the Incident name. No icon or suggestion list should cover the box. The IMT message may still suggest the sender's own name, phone, and email.
+
+### General location
+
+With a pin set, press No pin beside the red × in Location, or the × beside the pin on the map (dragging the pin, or pressing the pin itself, must not remove it): the pin leaves the map, the words stay, and the form says No pin. Edit the words and submit: nothing is pinned and an issue says Not on map. Turn a message logged this way into an issue: still no pin. Add location on its card pins it. On a pinned card, Edit location, the same button, then Save shows Map pin removed, with Undo.
+
+### Map search
+
+Use a public agency as the owner. Type part of an address (1061 E 2nd, 1101 County Road 205), a parcel number with and without dashes, an account number, and an owner's name in any word order: suggestions name what each is. Choosing one outlines the parcel with its facts; closing the popup removes the outline. An owner with several parcels lists them all. Arrow keys move, Esc closes, Enter searches roads and places too. While a report is picking its location, a choice sets the pin; on LPCAlert it sets the spot. With the county blocked, issues and Enter still work. Check 375 px.
+
+### County photo and layer groups
+
+Refresh: the whole county boundary is in view and centered, and Whole county returns to the same view from anywhere (check 375 px). The map opens on Aerial with the county boundary (which stays on with Street and Topo) and roads; public lands and tribal lands show from zoom 14, dark parcel lines and address dots from 15, and address numbers from 17. Zooming never leaves stretched roads or labels behind. Street and Topo drop those five and Aerial brings back the ones that were on. In Layers, turn each of the 14 groups on and off, open its layers, and check that symbols show, that a layer needing a closer view says Zoom in, and that a failed one says Some of it did not load. Repeat in dark mode and at 375 px.
+
+### Open in LPC GIS
+
+Press a pin, a shared pin, an evacuation zone, a marked road's end pin, a live county layer, and a point on Critical: each popup has Open in LPC GIS, which opens the county map in a new tab at that spot (a zone fits its outline). Public view does not have it.
+
+### Photos that carry their report
+
+1. On Android or a computer, open Road crew report, choose a type, and take a photo: a copy saves to the device. Send, then Save again with the full report. Open the file's info in a photo app: place, time, and description are there.
+2. On an iPhone, Save photos to this phone opens the share sheet; Save Image puts them in Photos. Cancel leaves the button. Needs a real iPhone and HTTPS.
+3. Email a saved photo and, as Road & Bridge on another device, press Issue, Add photos: type, place, cause, lanes, urgent, and description fill in, only where blank. On an existing road issue use Update, Add photos.
+4. Add the same photo again: it says Already in the records and is not added. A photo with nothing inside still adds, with the issue's place marked as placed on the map.
 
 ### Open and last 24 hours
 

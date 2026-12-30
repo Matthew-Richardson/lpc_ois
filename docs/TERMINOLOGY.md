@@ -14,7 +14,7 @@ Submit works with a description alone. Every tab has a one-line purpose under it
 
 | Department | Opens on | Other tabs |
 | --- | --- | --- |
-| OEM | OEM log entry | Situation update, Shelter / facility, POD, Other issue |
+| OEM | OEM log entry | Situation update; under Issue: Road or other issue, Shelter / facility, POD |
 | Call Center | Call record | Situation update |
 | DECC | Incident report | Situation update, Route status, Resource request |
 | Radio Room | Radio message | Situation update, Resource request, Radio system outage |
@@ -37,7 +37,7 @@ Always in this order. People see only what they may use. A group with one option
 | Requests | Request assistance | Every department |
 | Track as issue | Create issue, Link to existing issue, Unlink a report | OEM; Road & Bridge for road matters |
 | Map location | Show on map | Everyone |
-| Map location | Add location, Move pin, Edit location | OEM, the managing department, or the department that logged the message |
+| Map location | Add location, Move pin, Edit location (inside the Location box: **No pin**, which leaves a general location, as does the × beside the pin on the map, and **Remove pin and location**) | OEM, the managing department, or the department that logged the message |
 | View record | Summary, Activity history | Everyone |
 
 ## Names for entries and changes
@@ -62,7 +62,13 @@ Each option also shows one plain sentence, kept in `explain` in index.html.
 
 ## Incident and dates
 
-Incident start, Incident end (OEM log entry types). **Open and last 24 hours** (open items plus anything from the last 24 hours; not tied to an incident). Dates, From, To. Show all activity. **As of** identifies the end time of a historical view. **View record** keeps earlier details available. Clear Dates to act on a record that has since changed.
+**Issue** and **Activity** are the two starting buttons in every workspace. **Issue**: something followed until it is over. **Activity**: something reported, logged, or asked for. **Road or other issue** is the issue form for departments other than Road & Bridge (**Road condition report**).
+
+**Add photos** (on a road issue, and in its form), **Choose photos or video**, **Already in the records**. On the crew form: **Save photos to this phone**, **Save again with the full report**.
+
+**Dashboard**: the read-only TV view for the EOC (screen button beside Dark mode). **Full screen**, **Exit dashboard**.
+
+**Incident** page (button beside Tutorial): **Start an incident**, **Hazard type**, **Activation level** (**Monitor**, **Partial activation**, **Full activation**), **Close incident**, **Active incidents**, **Closed**, **Show its activity**. Incident start, Activation change, Incident end (OEM log entry types, made only on the Incident page). DECC's **Incident report** is a different thing: a call or incident it handled. **Open and last 24 hours** (open items plus anything from the last 24 hours; not tied to an incident). Dates, From, To. Show all activity. **As of** identifies the end time of a historical view. **View record** keeps earlier details available. Clear Dates to act on a record that has since changed.
 
 **Nearby records** lists places grouped at the current zoom, and **Zoom in here** separates them. Legend marks: **Number of active records here**, **Amber ring: field report to review here**, **Open request here**, **Urgent**. **Log entry** is a routine message; the number does not count it, and **Show log entries** lists it. **Fire**, **Crash**, and **Utility problem** are pictures for other issues with those words in their name. **Completed without a result** in exports means no result accompanied the completion.
 
@@ -82,7 +88,7 @@ Words and colors follow ReadyLaPlata, the county's public evacuation site.
 
 From a message: **New evacuation zone from a message**, with **Linked to:** and the message.
 
-Map press on an empty spot opens the tool strip there: **At this spot** (with a close × named Close the tools at this spot), **New activity here**, then the workspace's group names. Messages after a change offer **Undo**; when it works it says **Undone.**
+Map search labels: **Address**, **Owner**, **Parcel number**, **Account number**. Map backgrounds: **Aerial**, **Street**, **Topo**. In **Layers**: This map, Live from La Plata County, and County map layers (the county map's own groups). Map popups: **Open in LPC GIS** (the county map, in a new tab). Map press on an empty spot opens the tool strip there: **At this spot** (with a close × named Close the tools at this spot), **Issue here** and **Activity here**, then the workspace's group names. Messages after a change offer **Undo**; when it works it says **Undone.**
 
 On the Zone page: Draw polygon, Point + radius, Start from a county zone, Split with line, Carve new zone, Erase area, Merge zones, Remove overlap, Save zone.
 
@@ -124,6 +130,6 @@ The terms are the developer's choice based on common ICS usage (for example acti
 
 **Public: off / Public: on** is the button on a card that takes an issue off or puts it on the **public map**. **Public view** shows only those. **Public** is the tag on a card, and **On public map** is the count. Do not use Publish, Live, or Approve for this: nothing leaves this tool. **Select** is the map pointer with no tool chosen. Map tool groups: **Zones and roads**, **Sites**, **Log**, **Roads**, **Calls**, **Incidents**, **Messages**, **Reports**, **Requests**, **Measure**. **POD** is a point of distribution, where people pick up supplies; the Legend spells it out. **Check-in location** is where people or crews register.
 
-Zone checks: **Check before saving**, **Check before posting**, **Back**. A zone with a new outline or a new piece: "A changed or new zone gets a new number." Zones are drawn only on the Zone page; on a message, **Create evacuation zone**, and in Track as issue, **Draw it on the Zone page**. **Mark alert sent** (card Update group and Zone page); the entry reads "Emergency alert sent to this zone." and shows as **Alert sent**; cards and zone rows say **Alert sent** *time*, or **No alert sent**.
+After a zone's status changes: **Was the LPCAlert sent for GO?** with **Yes, alert sent**, **Not yet, write the alert**, and **No alert needed**; the card tag says **Alert sent** with the time, **No alert needed**, or **No alert sent for GO**. Finishing a zone request: **Was the LPCAlert sent?** with **Yes, alert sent**, **Not yet, write the alert**, and **No alert needed, complete**. Zone checks: **Check before saving**, **Check before posting**, **Back**. A zone with a new outline or a new piece: "A changed or new zone gets a new number." Zones are drawn only on the Zone page; on a message, **Create evacuation zone**, and in Track as issue, **Draw it on the Zone page**. **Mark alert sent** (card Update group and Zone page); the entry reads "Emergency alert sent to this zone." and shows as **Alert sent**; cards and zone rows say **Alert sent** *time*, or **No alert sent**.
 
 **Critical** is the tab with the county's critical infrastructure. Groups: Emergency services, Electric (LPEA, Tri-State), Natural gas, Water and sewer, Communications, Schools, sites, and transport, Imported layers. A group row says **On**, **Off**, or *n* **of** *n*; **Layers** opens its layers. **Near** *name* lists what is **Inside the zone outline** or **Within ¼ mile / ½ mile / 1 mile**, with **Closest:** names. Buttons: **Show activity**, **Import a layer** (OEM), **Show in Activity** in a map popup. A layer that needs a closer map says **zoom in**.

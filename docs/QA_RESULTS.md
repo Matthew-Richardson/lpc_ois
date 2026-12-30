@@ -1,5 +1,71 @@
 # Iteration results — 2026-12-18
 
+## EOC dashboard, 2026-12-30
+
+Automated: 376 checks: 371 pass, 0 fail, 5 skipped. In the in-app browser: the flood sample at 1920 × 1080 and 1366 × 768, Plane crash / MCI at 1920 × 1080, and Wildfire at 3840 × 2160. All rows fit whole, all 18 road issues took a turn, a zone status change showed at once (then taken out), Esc brought back Activity and light mode, and opening `#oem/dashboard` directly worked. Not checked: a real TV, Full screen, and keeping the screen awake for hours.
+
+## Incident page repaired and moved beside Tutorial, 2026-12-30
+
+The Incident page opened without its list of incidents: it still called `simple()`, removed with the Simple and Detailed modes, so nobody could change a level or close an incident. No earlier check drew the list; one does now. Automated: 374 checks: 369 pass, 0 fail, 5 skipped. In the in-app browser as OEM: changed a level, started and closed a made-up incident, and used Show its activity; test changes were taken out. The button shows for OEM and DECC, not for Road & Bridge or Viewer, and the header fits at 375, 800, 1310, 1361, 1440, and 1710 px. Not checked: dark mode, and a real phone.
+
+## Each zone status needs its own alert answer, 2026-12-30
+
+Automated: 373 checks: 368 pass, 0 fail, 5 skipped. In the in-app browser as OEM: SET, GO, and Lift evacuation from a card, and Shelter in place from the Zone page, each saved and then asked Was the LPCAlert sent for that status, including after an alert was sent for the status before. Closing the question left it on the card; answers changed the tag; Undo of a status brought back the earlier answer; Road & Bridge was not asked. Test changes were taken out. Not checked in the browser: phone width, dark mode, and Log as sent on LPCAlert answering the question.
+
+## Zone requests ask about the LPCAlert; parcel lines one step sooner, 2026-12-30
+
+Automated: 372 checks: 367 pass, 0 fail, 5 skipped. In the in-app browser as OEM: parcel lines and address dots without numbers showed at zoom 15, and numbers at 17. On an accepted zone request, Complete asked Was the LPCAlert sent? Yes marked the alert and completed it, one Undo reversed both, No alert needed completed it unmarked, and Not yet opened LPCAlert on that zone with the request still open. The test request was taken out. Not checked in the browser: Submit and complete request on a zone, zoom 16, and phone width.
+
+## Password managers kept out of the boxes, 2026-12-30
+
+Automated: 371 checks: 366 pass, 0 fail, 5 skipped. In the in-app browser every text box on the Activity, Incident, Critical, Zone, LPCAlert, and Address Book pages and in the Issue and Activity forms carried the settings, with no repeated ids; on the IMT message, name, phone, and email kept their phone suggestions. Not checked: 1Password itself, and Safari with Apple Passwords. The test browser has neither.
+
+Later the same day, the owner still saw Safari offering contacts. The search-style ids were removed, and an invisible character now goes inside words such as Name and Address in labels and hints. The boxes look the same, and no trigger word was left on the Activity, Incident, or Address Book boxes. Whether Safari stops is not confirmed: Apple documents that it ignores the page's request, and leaves the choice to Safari's own AutoFill settings.
+
+## No pin label, and × beside the map pin, 2026-12-30
+
+Automated: 370 checks: 365 pass, 0 fail, 5 skipped. The icon-only button was not noticed, so it is now labeled No pin and shows whenever the red × does. In the in-app browser with mouse presses: pressing the pin itself kept it, dragging moved it, and the × beside it removed the pin and kept the words; No pin did the same, also for typed words with no pin. The crew form at 375 px fit, and its × worked with a simulated press. Not checked: a real touch screen, dark mode.
+
+## General location: remove only the pin, 2026-12-30
+
+Automated: 369 checks: 364 pass, 0 fail, 5 skipped. In the in-app browser as OEM: the button removed the pin and kept the words; an issue posted with an edited general location stayed unpinned and said Not on map; doing the same from Edit location on a pinned road closure saved and showed Map pin removed. The layout was seen at 1211 and 375 px. Test records were taken out again. Not checked in the browser: turning a message with a general location into an issue, the crew and IMT forms, and dark mode.
+
+## Map opens on the county, 2026-12-30
+
+Automated: 368 checks: 363 pass, 0 fail, 5 skipped. In the in-app browser the whole county boundary was in view and centered (equal margins on opposite sides, within a pixel) after a refresh at 1211, 1600, and 375 px wide, and after pressing Whole county from a close-up at 1211 px. Not checked: Critical and LPCAlert, which use the same code, and the Zone page, which still opens on its zones.
+
+## Map search suggestions, 2026-12-30
+
+Automated: 367 checks: 362 pass, 0 fail, 5 skipped. In the in-app browser, with a public agency as the owner: address, parcel number (with dashes), account number, and owner name in another word order each brought suggestions in under half a second; a choice outlined the parcel with its facts; an owner's 45 parcels were outlined and listed; arrow keys, Esc, and Enter worked; Issue here opened a report at the spot with no owner name in it; LPCAlert took the spot; Viewer and 375 px worked.
+
+Not checked in the browser: choosing a suggestion while a report is picking its location, and the county service being down (both follow tested code paths only in part).
+
+## County photo and layer groups, and Open in LPC GIS, 2026-12-30
+
+Automated: 365 checks: 360 pass, 0 fail, 5 skipped. In the in-app browser: the map opened on the county photo with roads, on Activity, Critical, and Zone; each of the 14 groups loaded at zoom 15 with no failed pictures (Assessor had not finished after 6 seconds); Street dropped the photo's layers and Aerial brought them back; dark and 375 px were checked. Open in LPC GIS was in the popup of all 12 pins in the sample, and each link's extent contained its pin.
+
+Default layers then changed to roads, public and tribal lands (zoom 14), dark parcel lines (zoom 16), and address points (zoom 17): each showed at its zoom in the browser, and stretched pictures from the last zoom were hidden once a zoom ended.
+
+The county boundary was then added, on by default: it was seen on Aerial (light) and Street (dark), loaded on Topo and on Critical, Zone, and LPCAlert, and turned off and on in Layers.
+
+Not checked: every one of the individual layers by eye, or the county map past its disclaimer.
+
+## Issue and Activity, and photos that carry their report, 2026-12-30
+
+Automated: 362 checks: 357 pass, 0 fail, 5 skipped. In the in-app browser on a separate test address: listed both buttons, their types, and the map strip in all eight workspaces; as Call Center typed under Issue, switched to Activity and back, and submitted a road hazard, which was assigned to Road & Bridge. On the crew form with a simulated camera and location: a photo saved a copy at once, and Save again wrote the finished report; both files read back with the right place, time, and details. As Road & Bridge: a photo filled in a blank road issue, one already in the records was refused, and two were added to an open issue. With a simulated iPhone share sheet: cancel kept the button, saving cleared it, and nothing downloaded. Tutorial: every step opened. Checked 375 px dark for OEM and the crew form.
+
+Not checked: a real iPhone or Android phone, a real camera, the phone's photo library, and photos after they pass through a mail or messaging app.
+
+## Simple view rework, 2026-12-22
+
+Automated: 359 checks: 354 pass, 0 fail, 5 skipped. In the in-app browser in Simple: OEM showed the log box and nine big buttons; a map press then Shelter opened the shelter form pinned at that spot with Shelter chosen; typing one letter in the log box opened the OEM log with the letter and the cursor in the message; Mark road closed started the stretch tool; a road closure card had all six action groups. Call Center at 375 px showed the call types as big buttons. Dark mode checked. Test records, the view, and the theme were put back.
+
+## Incident page and Simple view, 2026-12-22
+
+Automated: 358 checks: 353 pass, 0 fail, 5 skipped. In the in-app browser as OEM: set the flood to Partial activation (card showed the change, who, and when), started a Winter storm at Monitor with no name (named "Winter storm Dec 22"), closed it (moved under Closed); Later the same day DECC was given the same buttons: as DECC, raising the flood to Full activation posted one entry by Kati F. (DECC). Simple: only Activity and Incident tabs, no tool row or map tools, card groups Update and Request assistance, OEM activity window kept OEM log, Situation update, Shelter / facility, POD, and Other issue; Road & Bridge kept Road condition report and Situation update. The tutorial ran in Detailed from Simple and returned to Simple. Checked at 1440 px and 375 px. Test records were restored afterward.
+
+Not checked: Simple in every workspace at in-between widths.
+
 ## Open and last 24 hours, and the filter row, 2026-12-20
 
 Automated: 356 checks: 351 pass, 0 fail, 5 skipped. In the in-app browser: as OEM the sample feed went from 45 to 30 cards with Open and last 24 hours on; the title and button said so. The counts sit on their own rows and the tools on one row below a thin line, with Show OEM log only at the right, at 1440 px for OEM and Call Center and at 375 px for OEM and Viewer.

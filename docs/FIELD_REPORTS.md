@@ -19,7 +19,7 @@
 1. Late reports appear under Field reports to review with the time they were taken and the time they were received.
 2. Approve or reject. Each approved report is its own road issue.
 
-If something is life-threatening or closes a road, call it in by radio. Do not wait for signal. The office can log it with New activity.
+If something is life-threatening or closes a road, call it in by radio. Do not wait for signal. The office can log it with Issue.
 
 ## Not built yet
 

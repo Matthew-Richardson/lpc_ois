@@ -2,6 +2,22 @@
 
 Simplicity remains the primary goal: department workspaces for sharing and tracking during an incident. No publishing or general approval workflow is planned. County GIS and ReadyLaPlata are read-only map layers.
 
+## Completed — Issue and Activity, and photos that carry their report, 2026-12-30
+
+- Two starting buttons in every workspace, Issue and Activity, with types and flags inside. Every department can start a road or other issue. Simple / Detailed was removed.
+- Crew photos save to the device with the place, time, and report inside; Road & Bridge and OEM can add emailed photos to a road issue and have the details read from the file.
+- Before field use: try it on real phones over HTTPS. Saving to an iPhone's photo library with no press at all would need a native app or Survey123 / Field Maps.
+
+## Completed — EOC dashboard, 2026-12-30
+
+- Read-only TV view of the same records for OEM. Showing it on a TV run by a different computer needs shared storage and sign-in, which do not exist yet.
+
+## Completed — Incident page and Simple view, 2026-12-22
+
+- Incident tab (moved to a button beside Tutorial 2026-12-30; OEM and DECC both run it): start, raise or lower the activation level (Monitor, Partial activation, Full activation), and close incidents. Each step is an OEM log entry with Undo; the OEM log form no longer offers incident types.
+- Simple / Detailed toggle beside Tutorial (removed 2026-12-30). Reworked the same day: Simple keeps every function but lays it out as one always-open log box plus big picture buttons, with the map press choosing the spot; cards keep every action. Dates, Export, the map tool strip, and the other pages are Detailed only.
+- Possible next: show the active incidents and their levels at the top of Activity.
+
 ## Completed — Open and last 24 hours, and the filter row, 2026-12-20
 
 - Replaced Since incident start (confusing with overlapping incidents) with Open and last 24 hours: everything still open plus anything logged or changed in the last day. Not tied to any incident; Incident start and end remain bookmarks in Dates.

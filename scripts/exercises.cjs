@@ -21,7 +21,8 @@ for(const key of ['wildfire','flood','mci','watertower']){
   assert.equal(run('db.activities.filter(crewPending).length'),2)
  }else{
  assert(m.activities.length>=200)
- for(const [field,{options}] of Object.entries(ATTRS))if(options)
+ // Hazard type names the drill's own incident, so each drill has one.
+ for(const [field,{options}] of Object.entries(ATTRS))if(options&&field!=='hazard')
   for(const v of options)assert(m.activities.some(a=>a.attributes?.[field]?.split(', ').includes(v)),field+v)
  for(const s of [...roadStatuses,...zoneStatuses,...facilityStatuses,...['Assigned','In progress','Monitoring']])assert(m.activities.some(a=>a.description.endsWith('— '+s)),s)
  for(const r of run('operatorRoles')){
